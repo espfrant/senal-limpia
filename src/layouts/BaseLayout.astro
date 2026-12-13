@@ -62,22 +62,28 @@ const normalizedCurrent =
   <body class="min-h-screen flex flex-col bg-bg text-fg">
     <a
       href="#contenido-principal"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-accent focus:text-on-accent focus:text-sm focus:font-medium"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:bg-cyan focus:text-on-cyan focus:text-xs focus:font-mono focus:font-bold"
     >
       Saltar al contenido
     </a>
 
-    <header class="sticky top-0 z-40 border-b border-border/70 bg-bg/90 backdrop-blur-md">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="h-[2px] w-full bg-gradient-to-r from-cyan via-violet to-magenta"></div>
+
+    <header class="sticky top-0 z-40 border-b border-border/80 bg-bg/85 backdrop-blur-md">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <a
           href={withBase('/')}
-          class="inline-flex items-center gap-2.5 text-fg hover:text-accent transition-colors shrink-0"
+          class="inline-flex items-center gap-2.5 text-fg hover:text-cyan transition-colors shrink-0"
         >
-          <Icon name="shield" class="w-4 h-4 text-accent" />
-          <span class="font-serif font-medium tracking-tight text-xl">Señal Limpia</span>
+          <span class="cyber-btn inline-flex h-8 w-8 items-center justify-center bg-cyan/15 border border-cyan/50 text-cyan">
+            <Icon name="shield" class="w-4 h-4" />
+          </span>
+          <span class="font-display font-bold uppercase tracking-wider text-base sm:text-lg">
+            Señal<span class="text-magenta px-0.5">//</span>Limpia
+          </span>
         </a>
 
-        <nav aria-label="Principal" class="hidden md:flex items-center gap-6">
+        <nav aria-label="Principal" class="hidden md:flex items-center gap-5">
           {
             navItems.map((item) => {
               const isActive =
@@ -89,10 +95,10 @@ const normalizedCurrent =
                   href={withBase(item.href)}
                   aria-current={isActive ? 'page' : undefined}
                   class:list={[
-                    'py-1 text-sm transition-colors',
+                    'font-mono text-xs uppercase tracking-widest py-1 transition-colors',
                     isActive
-                      ? 'text-fg font-medium underline underline-offset-8 decoration-accent decoration-2'
-                      : 'text-muted hover:text-fg',
+                      ? 'text-cyan font-semibold border-b-2 border-cyan'
+                      : 'text-muted hover:text-fg border-b-2 border-transparent',
                   ]}
                 >
                   {item.label}
@@ -102,14 +108,14 @@ const normalizedCurrent =
           }
         </nav>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2">
           <a
             href={withBase('/rss.xml')}
             aria-label="Feed RSS"
             title="Suscribirse por RSS"
-            class="hidden sm:inline-flex items-center gap-1.5 px-2 py-1 text-xs font-mono text-muted hover:text-fg transition-colors"
+            class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-border bg-surface hover:border-cyan hover:text-cyan font-mono text-xs uppercase text-muted transition-colors"
           >
-            <Icon name="rss" class="w-3.5 h-3.5" />
+            <Icon name="rss" class="w-3.5 h-3.5 text-magenta" />
             <span>RSS</span>
           </a>
 
@@ -117,12 +123,12 @@ const normalizedCurrent =
             type="button"
             id="theme-toggle"
             aria-label="Cambiar entre tema oscuro y claro"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-border/80 text-xs text-muted hover:text-fg hover:border-border transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-border bg-surface hover:border-cyan hover:text-cyan font-mono text-xs uppercase text-fg transition-colors cursor-pointer"
           >
-            <span id="theme-icon-sun" class="hidden">
+            <span id="theme-icon-sun" class="hidden text-cyan">
               <Icon name="sun" class="w-3.5 h-3.5" />
             </span>
-            <span id="theme-icon-moon" class="hidden">
+            <span id="theme-icon-moon" class="hidden text-violet">
               <Icon name="moon" class="w-3.5 h-3.5" />
             </span>
             <span id="theme-label">Tema</span>
@@ -134,7 +140,7 @@ const normalizedCurrent =
             aria-label="Abrir menú"
             aria-expanded="false"
             aria-controls="mobile-menu"
-            class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-border/80 text-muted hover:text-fg transition-colors cursor-pointer"
+            class="md:hidden inline-flex items-center justify-center p-2 border border-border bg-surface text-fg hover:border-cyan hover:text-cyan transition-colors cursor-pointer"
           >
             <span id="mobile-icon-open">
               <Icon name="menu" class="w-5 h-5" />
@@ -149,7 +155,7 @@ const normalizedCurrent =
       <nav
         id="mobile-menu"
         aria-label="Menú móvil"
-        class="hidden md:hidden border-t border-border/70 bg-bg px-4 py-3 space-y-1"
+        class="hidden md:hidden border-t border-border/80 bg-surface/95 px-4 py-3 space-y-1"
       >
         {
           navItems.map((item) => {
@@ -162,10 +168,10 @@ const normalizedCurrent =
                 href={withBase(item.href)}
                 aria-current={isActive ? 'page' : undefined}
                 class:list={[
-                  'block px-3 py-2 rounded-lg text-sm transition-colors',
+                  'block px-3 py-2 font-mono text-xs uppercase tracking-widest transition-colors border-l-2',
                   isActive
-                    ? 'text-accent font-medium bg-surface'
-                    : 'text-muted hover:text-fg hover:bg-surface/60',
+                    ? 'text-cyan border-cyan bg-cyan/10 font-semibold'
+                    : 'text-muted border-transparent hover:text-fg hover:bg-surface-2/60',
                 ]}
               >
                 {item.label}
@@ -175,37 +181,39 @@ const normalizedCurrent =
         }
         <a
           href={withBase('/rss.xml')}
-          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-muted hover:text-fg hover:bg-surface/60"
+          class="flex items-center gap-2 px-3 py-2 font-mono text-xs uppercase tracking-widest text-muted hover:text-cyan"
         >
-          <Icon name="rss" class="w-4 h-4" />
+          <Icon name="rss" class="w-3.5 h-3.5 text-magenta" />
           <span>Feed RSS</span>
         </a>
       </nav>
     </header>
 
-    <main id="contenido-principal" class="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 py-12 sm:py-16">
+    <main id="contenido-principal" class="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
       <slot />
     </main>
 
-    <footer class="border-t border-border/70">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-muted">
-        <div class="space-y-1">
-          <p class="font-serif text-base text-fg">Señal Limpia</p>
-          <p class="text-xs leading-relaxed">
-            Minimalismo digital y privacidad práctica. Cero analíticas, cero cookies y fuentes autoalojadas.
+    <footer class="border-t border-border/80 bg-surface/65 backdrop-blur-sm">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+        <div class="space-y-1.5">
+          <p class="font-display font-bold uppercase tracking-wider text-fg">
+            Señal<span class="text-magenta px-0.5">//</span>Limpia
+          </p>
+          <p class="font-mono text-[11px] text-muted">
+            SYS.STATUS // 0 TRACKERS · NO COOKIES · AUTO-SYNC LUN 07:00 UTC
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-5 text-xs font-mono">
-          <a href={withBase('/rss.xml')} class="hover:text-fg transition-colors">
+        <div class="flex flex-wrap items-center gap-5 font-mono text-xs">
+          <a href={withBase('/rss.xml')} class="text-muted hover:text-cyan transition-colors">
             /rss.xml
           </a>
           <a
             href="https://github.com/espfrant/senal-limpia"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 hover:text-fg transition-colors"
+            class="inline-flex items-center gap-1.5 text-muted hover:text-magenta transition-colors"
           >
-            <span>GitHub</span>
+            <span>Código en GitHub</span>
             <Icon name="external" class="w-3.5 h-3.5" />
           </a>
         </div>

@@ -28,66 +28,74 @@ const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
 ---
 
 <BaseLayout currentPath="/">
-  <div class="space-y-16">
-    <!-- Hero editorial sin caja envolvente -->
-    <section class="space-y-8">
-      <div class="space-y-5">
-        <p class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-muted">
-          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-          <span>
-            Edición Semana {String(weekInfo.isoWeek).padStart(2, '0')} · {weekInfo.isoYear} — {weekInfo.formattedRangeEs} · Próxima rotación {nextRotationLabel}
+  <div class="space-y-12">
+    <!-- Hero HUD Console -->
+    <section class="cyber-panel cyber-scanlines p-6 sm:p-10 space-y-7">
+      <div class="cyber-scanline-overlay" aria-hidden="true"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-4 font-mono text-[11px] uppercase tracking-wider">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 text-lime font-semibold">
+            <span class="signal-dot h-2 w-2 rounded-full bg-lime"></span>
+            <span>SYS://EDICIÓN SEMANA {String(weekInfo.isoWeek).padStart(2, '0')} · {weekInfo.isoYear}</span>
           </span>
-        </p>
-
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-normal tracking-tight text-fg leading-[1.08] max-w-3xl">
-          Minimalismo digital y privacidad práctica, sin ruido ni rastreadores.
-        </h1>
-
-        <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-          Cada lunes rotamos el reto semanal, destacamos una herramienta abierta y una guía accionable, y recogemos lo más relevante de {snapshot.sourcesActive} fuentes de privacidad y derechos digitales.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-5 pt-1">
-          <a
-            href={withBase('/apps/')}
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-on-accent text-sm font-medium hover:opacity-90 transition-opacity"
-          >
-            <Icon name="layers" class="w-4 h-4" />
-            <span>Explorar directorio de apps</span>
-          </a>
-          <a
-            href={withBase('/guias/')}
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-fg hover:text-accent underline underline-offset-4 decoration-border hover:decoration-accent transition-colors"
-          >
-            <Icon name="book" class="w-4 h-4 text-muted" />
-            <span>Ver todas las guías</span>
-          </a>
-          <a
-            href={withBase('/noticias/')}
-            class="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg underline underline-offset-4 decoration-border hover:decoration-fg transition-colors"
-          >
-            <span>Radar completo</span>
-            <Icon name="arrow-right" class="w-3.5 h-3.5" />
-          </a>
+          <span class="text-cyan">{weekInfo.formattedRangeEs}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-muted">
+          <span>NEXT_SYNC: {nextRotationLabel}</span>
+          <span class="border border-border bg-surface-2 px-2 py-0.5 text-fg">NO-TRACK</span>
         </div>
       </div>
 
-      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-border/70 py-5">
-        <div>
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Noticias activas</dt>
-          <dd class="mt-1 font-serif text-2xl text-fg">{snapshot.items.length}</dd>
+      <div class="space-y-4 max-w-3xl">
+        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-fg leading-[1.08]">
+          Minimalismo digital y <span class="cyber-gradient-text">privacidad práctica</span>, sin ruido ni rastreadores.
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          Cada lunes rotamos la misión semanal, destacamos una herramienta abierta y un manual accionable, y capturamos lo más relevante de {snapshot.sourcesActive} fuentes de privacidad y derechos digitales.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3.5 pt-1">
+        <a
+          href={withBase('/apps/')}
+          class="cyber-btn inline-flex items-center gap-2 px-5 py-2.5 bg-cyan text-on-cyan font-mono text-xs sm:text-sm uppercase tracking-wider font-bold"
+        >
+          <Icon name="layers" class="w-4 h-4" />
+          <span>Explorar apps</span>
+        </a>
+        <a
+          href={withBase('/guias/')}
+          class="inline-flex items-center gap-2 px-4 py-2.5 border border-magenta/60 bg-magenta/10 text-fg hover:bg-magenta/20 font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold transition-colors"
+        >
+          <Icon name="book" class="w-4 h-4 text-magenta" />
+          <span>Ver guías</span>
+        </a>
+        <a
+          href={withBase('/noticias/')}
+          class="inline-flex items-center gap-2 px-4 py-2.5 border border-border bg-surface-2/60 text-muted hover:text-cyan hover:border-cyan/60 font-mono text-xs sm:text-sm uppercase tracking-wider transition-colors"
+        >
+          <span>Radar completo</span>
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-border/80 pt-5">
+        <div class="border border-border/70 bg-surface-2/60 p-3">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">// NOTICIAS</dt>
+          <dd class="mt-1 font-display text-2xl font-bold text-cyan">{snapshot.items.length}</dd>
         </div>
-        <div>
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Apps auditadas</dt>
-          <dd class="mt-1 font-serif text-2xl text-fg">{allApps.length}</dd>
+        <div class="border border-border/70 bg-surface-2/60 p-3">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">// APPS</dt>
+          <dd class="mt-1 font-display text-2xl font-bold text-magenta">{allApps.length}</dd>
         </div>
-        <div>
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Guías prácticas</dt>
-          <dd class="mt-1 font-serif text-2xl text-fg">{allGuides.length}</dd>
+        <div class="border border-border/70 bg-surface-2/60 p-3">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">// GUÍAS</dt>
+          <dd class="mt-1 font-display text-2xl font-bold text-violet">{allGuides.length}</dd>
         </div>
-        <div>
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Última captura</dt>
-          <dd class="mt-1 font-serif text-xl sm:text-2xl text-fg">{updatedLabel}</dd>
+        <div class="border border-border/70 bg-surface-2/60 p-3">
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">// SYNC</dt>
+          <dd class="mt-1 font-display text-lg sm:text-xl font-bold text-lime">{updatedLabel}</dd>
         </div>
       </dl>
     </section>
@@ -101,27 +109,30 @@ const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
     />
 
     <!-- Trío destacado de la semana -->
-    <section aria-labelledby="seleccion-semanal" class="space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-border/70 pb-4">
-        <div>
-          <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Selección de la semana</p>
-          <h2 id="seleccion-semanal" class="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-fg mt-1">
-            App, guía y lectura destacadas
-          </h2>
+    <section aria-labelledby="seleccion-semanal" class="space-y-5">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan">[01] // SELECCIÓN SEMANAL</p>
+            <h2 id="seleccion-semanal" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-fg mt-1">
+              App, guía y lectura destacadas
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-muted">ROTACIÓN // {weekInfo.editionId}</span>
         </div>
-        <span class="font-mono text-xs text-muted">Rotación determinista · {weekInfo.editionId}</span>
+        <div class="h-px w-full bg-gradient-to-r from-cyan/60 via-magenta/40 to-transparent"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="flex flex-col space-y-2.5">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-muted">01 / App de la semana</span>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="flex flex-col space-y-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-cyan">MOD_01 // APP</span>
           <div class="flex-1 flex">
             <AppCard app={featuredApp.data} featured={true} />
           </div>
         </div>
 
-        <div class="flex flex-col space-y-2.5">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-muted">02 / Guía de la semana</span>
+        <div class="flex flex-col space-y-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-violet">MOD_02 // GUÍA</span>
           <div class="flex-1 flex">
             <GuideCard
               slug={featuredGuide.id}
@@ -135,22 +146,23 @@ const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
           </div>
         </div>
 
-        <div class="flex flex-col space-y-2.5">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-muted">03 / Lectura o recurso</span>
-          <article class="flex-1 flex flex-col justify-between rounded-xl border border-border bg-surface p-6">
+        <div class="flex flex-col space-y-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-magenta">MOD_03 // LECTURA</span>
+          <article class="cyber-card flex-1 flex flex-col justify-between border-magenta/45 p-5">
             <div class="space-y-3.5">
-              <p class="font-mono text-[11px] uppercase tracking-wider text-muted">
-                {featuredRec.data.kind} · {featuredRec.data.author}
-              </p>
-              <h3 class="font-serif text-2xl font-normal text-fg tracking-tight leading-snug">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                <span class="text-magenta font-medium">{featuredRec.data.kind}</span>
+                <span class="text-muted">{featuredRec.data.author}</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-fg tracking-tight leading-snug">
                 {featuredRec.data.title}
               </h3>
               <p class="text-sm text-muted leading-relaxed">{featuredRec.data.summary}</p>
-              <p class="border-l-2 border-border pl-3 text-xs text-muted leading-relaxed">
+              <p class="border-l-2 border-magenta pl-3 text-xs text-fg/85 leading-relaxed">
                 {featuredRec.data.whyItMatters}
               </p>
             </div>
-            <div class="mt-5 pt-4 border-t border-border/60 flex items-center justify-between text-xs">
+            <div class="mt-5 pt-4 border-t border-border/70 flex items-center justify-between text-xs font-mono">
               <a
                 href={withBase('/recomendaciones/')}
                 class="text-muted hover:text-fg transition-colors"
@@ -161,7 +173,7 @@ const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
                 href={featuredRec.data.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 font-medium text-accent hover:opacity-80 transition-opacity"
+                class="inline-flex items-center gap-1.5 font-semibold text-cyan hover:text-magenta transition-colors"
               >
                 <span>Visitar recurso</span>
                 <Icon name="external" class="w-3.5 h-3.5" />
@@ -173,51 +185,54 @@ const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
     </section>
 
     <!-- Radar de noticias -->
-    <section aria-labelledby="radar-portada" class="space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-border/70 pb-4">
-        <div>
-          <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Actualidad RSS</p>
-          <h2 id="radar-portada" class="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-fg mt-1">
-            Radar de privacidad y seguridad
-          </h2>
-        </div>
+    <section aria-labelledby="radar-portada" class="space-y-5">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan">[02] // RADAR_RSS</p>
+            <h2 id="radar-portada" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-fg mt-1">
+              Radar de privacidad y seguridad
+            </h2>
+          </div>
 
-        <div class="flex items-center gap-1.5" role="group" aria-label="Filtrar noticias por idioma">
-          <button
-            type="button"
-            data-home-lang="all"
-            aria-pressed="true"
-            class="home-lang-btn px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent text-on-accent cursor-pointer transition-colors"
-          >
-            Todas
-          </button>
-          <button
-            type="button"
-            data-home-lang="es"
-            aria-pressed="false"
-            class="home-lang-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors"
-          >
-            ES
-          </button>
-          <button
-            type="button"
-            data-home-lang="en"
-            aria-pressed="false"
-            class="home-lang-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors"
-          >
-            EN
-          </button>
+          <div class="flex items-center gap-2" role="group" aria-label="Filtrar noticias por idioma">
+            <button
+              type="button"
+              data-home-lang="all"
+              aria-pressed="true"
+              class="home-lang-btn px-3 py-1.5 text-xs font-mono uppercase font-bold bg-cyan text-on-cyan cursor-pointer transition-colors"
+            >
+              Todas
+            </button>
+            <button
+              type="button"
+              data-home-lang="es"
+              aria-pressed="false"
+              class="home-lang-btn px-3 py-1.5 text-xs font-mono uppercase border border-border bg-surface text-muted hover:border-cyan hover:text-cyan cursor-pointer transition-colors"
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              data-home-lang="en"
+              aria-pressed="false"
+              class="home-lang-btn px-3 py-1.5 text-xs font-mono uppercase border border-border bg-surface text-muted hover:border-cyan hover:text-cyan cursor-pointer transition-colors"
+            >
+              EN
+            </button>
+          </div>
         </div>
+        <div class="h-px w-full bg-gradient-to-r from-cyan/60 via-violet/40 to-transparent"></div>
       </div>
 
-      <div id="home-news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+      <div id="home-news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {topNews.map((item) => <NewsRow item={item} compact={true} />)}
       </div>
 
-      <div class="flex justify-end pt-2">
+      <div class="flex justify-end">
         <a
           href={withBase('/noticias/')}
-          class="inline-flex items-center gap-2 text-sm font-medium text-accent hover:opacity-80 transition-opacity"
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider font-semibold text-cyan hover:text-magenta transition-colors"
         >
           <span>Ver las {snapshot.items.length} noticias del radar semanal</span>
           <Icon name="arrow-right" class="w-4 h-4" />
@@ -238,8 +253,8 @@ const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
             const active = other === btn;
             other.setAttribute('aria-pressed', String(active));
             other.className = active
-              ? 'home-lang-btn px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent text-on-accent cursor-pointer transition-colors'
-              : 'home-lang-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors';
+              ? 'home-lang-btn px-3 py-1.5 text-xs font-mono uppercase font-bold bg-cyan text-on-cyan cursor-pointer transition-colors'
+              : 'home-lang-btn px-3 py-1.5 text-xs font-mono uppercase border border-border bg-surface text-muted hover:border-cyan hover:text-cyan cursor-pointer transition-colors';
           });
           cards.forEach((card) => {
             const matches = lang === 'all' || card.getAttribute('data-lang') === lang;

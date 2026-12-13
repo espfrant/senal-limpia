@@ -13,24 +13,26 @@ const { editionId, challengeTitle, challengeAction, challengeMetric } = Astro.pr
 
 <section
   aria-labelledby="reto-semanal-titulo"
-  class="rounded-xl border border-border/80 bg-surface p-6 sm:p-8"
+  class="cyber-panel cyber-scanlines border-l-4 border-l-magenta p-6 sm:p-8"
 >
-  <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 lg:gap-10">
+  <div class="cyber-scanline-overlay" aria-hidden="true"></div>
+
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
     <div class="space-y-3 max-w-2xl">
-      <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-accent">
+      <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-magenta font-semibold">
         <Icon name="sparkles" class="w-3.5 h-3.5" />
-        <span>Reto semanal · {editionId}</span>
+        <span>MISIÓN_SEMANAL // {editionId}</span>
       </div>
-      <h2 id="reto-semanal-titulo" class="font-serif text-2xl sm:text-3xl font-normal text-fg tracking-tight leading-snug">
+      <h2 id="reto-semanal-titulo" class="font-display text-2xl sm:text-3xl font-bold text-fg tracking-tight">
         {challengeTitle}
       </h2>
       <p class="text-sm sm:text-base text-muted leading-relaxed">{challengeAction}</p>
     </div>
 
-    <div class="lg:max-w-xs w-full pt-4 border-t border-border/70 lg:border-t-0 lg:pt-0 lg:border-l lg:border-border/70 lg:pl-8 space-y-2 shrink-0">
-      <div class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
-        <Icon name="check" class="w-3.5 h-3.5 text-accent" />
-        <span>Criterio de cierre</span>
+    <div class="lg:max-w-xs w-full bg-surface-2/85 border border-border/80 p-4 space-y-2 shrink-0">
+      <div class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-lime font-semibold">
+        <Icon name="check" class="w-3.5 h-3.5" />
+        <span>CRITERIO_DE_CIERRE</span>
       </div>
       <p class="text-sm text-fg/90 leading-relaxed">{challengeMetric}</p>
     </div>

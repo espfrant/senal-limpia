@@ -14,8 +14,8 @@ const levels = ['Básico', 'Intermedio'];
 >
   <div class="space-y-8">
     <header class="space-y-3">
-      <p class="font-mono text-xs uppercase tracking-wider text-muted">Usos prácticos</p>
-      <h1 class="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-fg">
+      <p class="font-mono text-xs uppercase tracking-widest text-violet">SYS://MANUALES_PRÁCTICOS</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-fg">
         Guías de privacidad y minimalismo
       </h1>
       <p class="text-muted max-w-2xl leading-relaxed">
@@ -23,13 +23,13 @@ const levels = ['Básico', 'Intermedio'];
       </p>
     </header>
 
-    <div class="flex flex-wrap items-center justify-between gap-3 border-y border-border/70 py-3.5">
-      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por nivel">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-y border-border/80 py-3.5">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por nivel">
         <button
           type="button"
           data-level="all"
           aria-pressed="true"
-          class="guide-level-btn px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent text-on-accent cursor-pointer transition-colors"
+          class="guide-level-btn px-3 py-1.5 text-xs font-mono uppercase font-bold bg-cyan text-on-cyan cursor-pointer transition-colors"
         >
           Todos los niveles
         </button>
@@ -39,17 +39,17 @@ const levels = ['Básico', 'Intermedio'];
               type="button"
               data-level={level}
               aria-pressed="false"
-              class="guide-level-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors"
+              class="guide-level-btn px-3 py-1.5 text-xs font-mono uppercase border border-border bg-surface text-muted hover:border-cyan hover:text-cyan cursor-pointer transition-colors"
             >
               {level}
             </button>
           ))
         }
       </div>
-      <span id="guides-count" class="text-xs font-mono text-muted">{guides.length} guías</span>
+      <span id="guides-count" class="text-xs font-mono text-cyan">{guides.length} guías</span>
     </div>
 
-    <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
       {
         guides.map((guide) => (
           <GuideCard
@@ -80,8 +80,8 @@ const levels = ['Básico', 'Intermedio'];
             const active = other === btn;
             other.setAttribute('aria-pressed', String(active));
             other.className = active
-              ? 'guide-level-btn px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent text-on-accent cursor-pointer transition-colors'
-              : 'guide-level-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors';
+              ? 'guide-level-btn px-3 py-1.5 text-xs font-mono uppercase font-bold bg-cyan text-on-cyan cursor-pointer transition-colors'
+              : 'guide-level-btn px-3 py-1.5 text-xs font-mono uppercase border border-border bg-surface text-muted hover:border-cyan hover:text-cyan cursor-pointer transition-colors';
           });
 
           cards.forEach((card) => {

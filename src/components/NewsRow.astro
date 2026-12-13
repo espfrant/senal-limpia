@@ -16,24 +16,26 @@ const relativeDate = formatRelativeDateEs(item.publishedAt);
   data-news-item
   data-lang={item.lang}
   data-source={item.sourceId}
-  class="group py-4 border-b border-border/60 transition-colors"
+  class="group border border-border/75 border-l-2 border-l-border hover:border-cyan/60 hover:border-l-cyan bg-surface/75 p-4 transition-all"
 >
-  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] mb-1.5">
+  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase mb-2">
     <div class="flex items-center gap-2">
       <span
         class:list={[
-          'uppercase font-medium',
-          item.lang === 'es' ? 'text-accent' : 'text-muted',
+          'px-1.5 py-0.5 border font-semibold',
+          item.lang === 'es'
+            ? 'bg-cyan/15 text-cyan border-cyan/40'
+            : 'bg-violet/15 text-violet border-violet/40',
         ]}
       >
         [{item.lang}]
       </span>
-      <span class="text-fg/80">{item.sourceName}</span>
+      <span class="text-fg/90">{item.sourceName}</span>
     </div>
     {relativeDate && <time datetime={item.publishedAt} class="text-muted">{relativeDate}</time>}
   </div>
 
-  <h3 class="font-serif text-lg sm:text-[1.18rem] font-normal text-fg leading-snug group-hover:text-accent transition-colors">
+  <h3 class="font-display text-base sm:text-[1.06rem] font-semibold text-fg leading-snug group-hover:text-cyan transition-colors">
     <a
       href={item.url}
       target="_blank"
@@ -41,11 +43,11 @@ const relativeDate = formatRelativeDateEs(item.publishedAt);
       class="inline-flex items-baseline gap-1.5"
     >
       <span>{item.title}</span>
-      <Icon name="external" class="w-3.5 h-3.5 shrink-0 text-muted group-hover:text-accent translate-y-0.5" />
+      <Icon name="external" class="w-3.5 h-3.5 shrink-0 text-muted group-hover:text-cyan translate-y-0.5" />
     </a>
   </h3>
 
   {!compact && item.summary && (
-    <p class="mt-1.5 text-sm text-muted leading-relaxed">{item.summary}</p>
+    <p class="mt-2 text-sm text-muted leading-relaxed">{item.summary}</p>
   )}
 </article>

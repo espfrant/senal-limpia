@@ -1,6 +1,6 @@
 # Señal Limpia
 
-Sitio estático semanal en español sobre **minimalismo digital y privacidad práctica**, publicado en GitHub Pages con estética **Tokyo Night** (tema oscuro y claro).
+Sitio estático semanal en español sobre **minimalismo digital y privacidad práctica**, publicado en GitHub Pages con estética **Neo-Tokyo Night Cyberpunk** (tema oscuro y claro).
 
 ## Qué incluye
 
@@ -13,8 +13,8 @@ Sitio estático semanal en español sobre **minimalismo digital y privacidad pr�
 ## Stack
 
 - **Astro 7** + TypeScript (`astro/loaders` y `astro/zod`)
-- **Tailwind CSS v4** (`@tailwindcss/vite`) con variables CSS RGB semánticas (**Tokyo Night Serena** oscuro y claro)
-- **Newsreader**, **Inter** e **IBM Plex Mono** autoalojadas (`@fontsource-variable` y `@fontsource`)
+- **Tailwind CSS v4** (`@tailwindcss/vite`) con variables CSS RGB semánticas (**Neo-Tokyo Night Cyberpunk** oscuro y claro)
+- **Oxanium**, **Space Grotesk** y **JetBrains Mono** autoalojadas (`@fontsource-variable`)
 - **fast-xml-parser**, `@astrojs/rss`, `@astrojs/sitemap`
 - **GitHub Actions** (`cron: '0 7 * * 1'`) para refrescar `src/data/weekly-news.json` y desplegar en GitHub Pages
 
