@@ -13,8 +13,8 @@ Sitio estático semanal en español sobre **minimalismo digital y privacidad pr�
 ## Stack
 
 - **Astro 7** + TypeScript (`astro/loaders` y `astro/zod`)
-- **Tailwind CSS v4** (`@tailwindcss/vite`) con variables CSS RGB semánticas (**Tokyo Night** / **Tokyo Night Day**)
-- **Plus Jakarta Sans** y **JetBrains Mono** autoalojadas (`@fontsource-variable`)
+- **Tailwind CSS v4** (`@tailwindcss/vite`) con variables CSS RGB semánticas (**Tokyo Night Serena** oscuro y claro)
+- **Newsreader**, **Inter** e **IBM Plex Mono** autoalojadas (`@fontsource-variable` y `@fontsource`)
 - **fast-xml-parser**, `@astrojs/rss`, `@astrojs/sitemap`
 - **GitHub Actions** (`cron: '0 7 * * 1'`) para refrescar `src/data/weekly-news.json` y desplegar en GitHub Pages
 

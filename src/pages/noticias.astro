@@ -20,29 +20,24 @@ const updatedLabel = formatShortDateEs(snapshot.updatedAt);
 >
   <div class="space-y-8">
     <header class="space-y-3">
-      <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
-        <span class="px-2.5 py-0.5 rounded-md bg-cyan/15 text-cyan border border-cyan/30">
-          {snapshot.editionId}
-        </span>
-        <span>Actualizado: {updatedLabel}</span>
-        <span>·</span>
-        <span>{snapshot.sourcesActive}/{snapshot.sourcesTotal} fuentes activas</span>
-      </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-fg">
+      <p class="font-mono text-xs uppercase tracking-wider text-muted">
+        {snapshot.editionId} · Actualizado {updatedLabel} · {snapshot.sourcesActive}/{snapshot.sourcesTotal} fuentes activas
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-fg">
         Radar de noticias
       </h1>
-      <p class="text-muted max-w-2xl">
-        Agregador cronológico sin algoritmos ni seguimiento. Cada enlace abre directamente la fuente original con política <code class="font-mono text-xs text-purple">no-referrer</code>.
+      <p class="text-muted max-w-2xl leading-relaxed">
+        Agregador cronológico sin algoritmos ni seguimiento. Cada enlace abre directamente la fuente original con política <code class="font-mono text-xs text-fg">no-referrer</code>.
       </p>
     </header>
 
-    <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/75 bg-surface/70 p-4">
-      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por idioma">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-y border-border/70 py-3.5">
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por idioma">
         <button
           type="button"
           data-filter-lang="all"
           aria-pressed="true"
-          class="news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors"
+          class="news-lang-btn px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent text-on-accent cursor-pointer transition-colors"
         >
           Todas
         </button>
@@ -50,7 +45,7 @@ const updatedLabel = formatShortDateEs(snapshot.updatedAt);
           type="button"
           data-filter-lang="es"
           aria-pressed="false"
-          class="news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+          class="news-lang-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors"
         >
           Español (ES)
         </button>
@@ -58,7 +53,7 @@ const updatedLabel = formatShortDateEs(snapshot.updatedAt);
           type="button"
           data-filter-lang="en"
           aria-pressed="false"
-          class="news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+          class="news-lang-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors"
         >
           Inglés (EN)
         </button>
@@ -68,22 +63,22 @@ const updatedLabel = formatShortDateEs(snapshot.updatedAt);
         <label for="news-source-select" class="text-xs font-mono text-muted">Fuente:</label>
         <select
           id="news-source-select"
-          class="rounded-lg border border-border bg-bg-elevated px-3 py-1.5 text-xs font-mono text-fg focus:outline-none focus:border-accent"
+          class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-mono text-fg focus:outline-none focus:border-accent"
         >
           <option value="all">Todas las fuentes</option>
           {sources.map((src) => <option value={src.id}>{src.name}</option>)}
         </select>
-        <span id="news-count" class="text-xs font-mono text-cyan">
+        <span id="news-count" class="text-xs font-mono text-muted">
           {snapshot.items.length} resultados
         </span>
       </div>
     </div>
 
-    <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 gap-x-10">
       {snapshot.items.map((item) => <NewsRow item={item} />)}
     </div>
 
-    <p id="news-empty" class="hidden rounded-2xl border border-border/70 bg-surface/60 p-8 text-center text-sm text-muted">
+    <p id="news-empty" class="hidden py-12 text-center text-sm text-muted">
       No hay noticias que coincidan con esa combinación de idioma y fuente.
     </p>
   </div>
@@ -122,8 +117,8 @@ const updatedLabel = formatShortDateEs(snapshot.updatedAt);
             const active = other === btn;
             other.setAttribute('aria-pressed', String(active));
             other.className = active
-              ? 'news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors'
-              : 'news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors';
+              ? 'news-lang-btn px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent text-on-accent cursor-pointer transition-colors'
+              : 'news-lang-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors';
           });
           applyFilters();
         });

@@ -17,13 +17,6 @@ export async function getStaticPaths() {
 
 const { guide, nextGuide } = Astro.props;
 const { Content } = await render(guide);
-
-const levelClass =
-  guide.data.level === 'Básico'
-    ? 'bg-green/15 text-green border-green/30'
-    : guide.data.level === 'Intermedio'
-      ? 'bg-amber/15 text-amber border-amber/30'
-      : 'bg-rose/15 text-rose border-rose/30';
 ---
 
 <BaseLayout
@@ -31,46 +24,41 @@ const levelClass =
   description={guide.data.summary}
   currentPath={`/guias/${guide.id}/`}
 >
-  <article class="mx-auto max-w-3xl space-y-8">
-    <nav aria-label="Ruta" class="text-xs font-mono text-muted">
-      <a href={withBase('/guias/')} class="hover:text-accent transition-colors">Guías</a>
+  <article class="mx-auto max-w-2xl space-y-10">
+    <nav aria-label="Ruta" class="font-mono text-xs text-muted">
+      <a href={withBase('/guias/')} class="hover:text-fg transition-colors">Guías</a>
       <span class="mx-2">/</span>
       <span class="text-fg">{guide.data.category}</span>
     </nav>
 
-    <header class="rounded-2xl border border-border/80 bg-surface/80 p-6 sm:p-8 space-y-4">
-      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-        <span class="px-2.5 py-0.5 rounded-md bg-purple/15 text-purple border border-purple/25">
-          {guide.data.category}
-        </span>
-        <span class={`px-2.5 py-0.5 rounded-md border ${levelClass}`}>
-          {guide.data.level}
-        </span>
-        <span class="inline-flex items-center gap-1.5 text-muted ml-auto">
-          <Icon name="clock" class="w-3.5 h-3.5 text-cyan" />
+    <header class="space-y-4 border-b border-border/70 pb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted">
+        <span>{guide.data.category} · {guide.data.level}</span>
+        <span class="inline-flex items-center gap-1.5">
+          <Icon name="clock" class="w-3.5 h-3.5" />
           <span>{guide.data.readMinutes} min lectura</span>
         </span>
       </div>
 
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-fg leading-tight">
+      <h1 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-fg leading-[1.15]">
         {guide.data.title}
       </h1>
 
-      <p class="text-base text-muted leading-relaxed">{guide.data.summary}</p>
+      <p class="text-base sm:text-lg text-muted leading-relaxed">{guide.data.summary}</p>
     </header>
 
-    <div class="rounded-2xl border border-border/70 bg-surface/45 p-6 sm:p-8 guide-prose">
+    <div class="guide-prose">
       <Content />
     </div>
 
-    <footer class="rounded-2xl border border-border/75 bg-bg-elevated/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <footer class="border-t border-border/70 pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <p class="text-xs font-mono text-muted">Siguiente guía recomendada</p>
-        <p class="font-semibold text-fg mt-0.5">{nextGuide.data.title}</p>
+        <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Siguiente guía recomendada</p>
+        <p class="font-serif text-xl text-fg mt-1">{nextGuide.data.title}</p>
       </div>
       <a
         href={withBase(`/guias/${nextGuide.id}/`)}
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-on-accent text-sm font-semibold hover:opacity-90 transition-opacity shrink-0"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-on-accent text-sm font-medium hover:opacity-90 transition-opacity shrink-0"
       >
         <span>Continuar leyendo</span>
         <Icon name="arrow-right" class="w-4 h-4" />

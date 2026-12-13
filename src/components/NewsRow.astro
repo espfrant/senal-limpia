@@ -16,26 +16,24 @@ const relativeDate = formatRelativeDateEs(item.publishedAt);
   data-news-item
   data-lang={item.lang}
   data-source={item.sourceId}
-  class="group rounded-xl border border-border/70 bg-surface/75 hover:border-accent/50 p-4 transition-colors"
+  class="group py-4 border-b border-border/60 transition-colors"
 >
-  <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono mb-2">
+  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] mb-1.5">
     <div class="flex items-center gap-2">
       <span
         class:list={[
-          'px-2 py-0.5 rounded border uppercase font-semibold',
-          item.lang === 'es'
-            ? 'bg-green/15 text-green border-green/30'
-            : 'bg-cyan/15 text-cyan border-cyan/30',
+          'uppercase font-medium',
+          item.lang === 'es' ? 'text-accent' : 'text-muted',
         ]}
       >
-        {item.lang}
+        [{item.lang}]
       </span>
-      <span class="text-purple font-medium">{item.sourceName}</span>
+      <span class="text-fg/80">{item.sourceName}</span>
     </div>
     {relativeDate && <time datetime={item.publishedAt} class="text-muted">{relativeDate}</time>}
   </div>
 
-  <h3 class="text-base font-semibold text-fg leading-snug group-hover:text-accent transition-colors">
+  <h3 class="font-serif text-lg sm:text-[1.18rem] font-normal text-fg leading-snug group-hover:text-accent transition-colors">
     <a
       href={item.url}
       target="_blank"
@@ -48,6 +46,6 @@ const relativeDate = formatRelativeDateEs(item.publishedAt);
   </h3>
 
   {!compact && item.summary && (
-    <p class="mt-2 text-sm text-muted leading-relaxed">{item.summary}</p>
+    <p class="mt-1.5 text-sm text-muted leading-relaxed">{item.summary}</p>
   )}
 </article>

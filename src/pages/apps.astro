@@ -15,16 +15,16 @@ const platforms = ['Android', 'iOS', 'Linux', 'macOS', 'Windows', 'Web'];
 >
   <div class="space-y-8">
     <header class="space-y-3">
-      <p class="text-xs font-mono uppercase tracking-wider text-accent">Catálogo curado</p>
-      <h1 class="text-3xl font-extrabold tracking-tight text-fg">
-        Apps y herramientas para proteger tu privacidad
+      <p class="font-mono text-xs uppercase tracking-wider text-muted">Catálogo curado</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-fg">
+        Apps para proteger tu privacidad
       </h1>
-      <p class="text-muted max-w-2xl">
-        Alternativas prácticas y auditables organizadas por categoría y por el servicio comercial que reemplazan. Prueba a buscar <code class="font-mono text-xs text-purple">WhatsApp</code>, <code class="font-mono text-xs text-purple">Gmail</code> o <code class="font-mono text-xs text-purple">Chrome</code>.
+      <p class="text-muted max-w-2xl leading-relaxed">
+        Alternativas prácticas y auditables organizadas por categoría y por el servicio comercial que reemplazan. Prueba a buscar <code class="font-mono text-xs text-fg">WhatsApp</code>, <code class="font-mono text-xs text-fg">Gmail</code> o <code class="font-mono text-xs text-fg">Chrome</code>.
       </p>
     </header>
 
-    <section class="rounded-2xl border border-border/75 bg-surface/75 p-4 sm:p-5 space-y-4">
+    <section class="border-y border-border/70 py-4 space-y-4">
       <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between">
         <div class="relative flex-1 max-w-md">
           <label for="apps-search" class="sr-only">Buscar app o alternativa que reemplaza</label>
@@ -32,7 +32,7 @@ const platforms = ['Android', 'iOS', 'Linux', 'macOS', 'Windows', 'Web'];
             id="apps-search"
             type="search"
             placeholder="Buscar app o qué reemplaza (ej. Google Photos, Chrome)..."
-            class="w-full rounded-xl border border-border bg-bg-elevated px-3.5 py-2 text-sm text-fg placeholder:text-muted focus:outline-none focus:border-accent"
+            class="w-full rounded-lg border border-border bg-surface px-3.5 py-2 text-sm text-fg placeholder:text-muted focus:outline-none focus:border-accent"
           />
         </div>
 
@@ -40,23 +40,23 @@ const platforms = ['Android', 'iOS', 'Linux', 'macOS', 'Windows', 'Web'];
           <label for="apps-platform" class="text-xs font-mono text-muted">Plataforma:</label>
           <select
             id="apps-platform"
-            class="rounded-lg border border-border bg-bg-elevated px-3 py-1.5 text-xs font-mono text-fg focus:outline-none focus:border-accent"
+            class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-mono text-fg focus:outline-none focus:border-accent"
           >
             <option value="all">Todas</option>
             {platforms.map((platform) => <option value={platform}>{platform}</option>)}
           </select>
-          <span id="apps-count" class="text-xs font-mono text-cyan shrink-0">
+          <span id="apps-count" class="text-xs font-mono text-muted shrink-0">
             {allApps.length} apps
           </span>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por categoría">
         <button
           type="button"
           data-cat="all"
           aria-pressed="true"
-          class="app-cat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors"
+          class="app-cat-btn px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent text-on-accent cursor-pointer transition-colors"
         >
           Todas
         </button>
@@ -66,7 +66,7 @@ const platforms = ['Android', 'iOS', 'Linux', 'macOS', 'Windows', 'Web'];
               type="button"
               data-cat={cat}
               aria-pressed="false"
-              class="app-cat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+              class="app-cat-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors"
             >
               {cat}
             </button>
@@ -75,11 +75,11 @@ const platforms = ['Android', 'iOS', 'Linux', 'macOS', 'Windows', 'Web'];
       </div>
     </section>
 
-    <div id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {allApps.map((entry) => <AppCard app={entry.data} />)}
     </div>
 
-    <p id="apps-empty" class="hidden rounded-2xl border border-border/70 bg-surface/60 p-8 text-center text-sm text-muted">
+    <p id="apps-empty" class="hidden py-12 text-center text-sm text-muted">
       Ninguna herramienta coincide con tu búsqueda actual.
     </p>
   </div>
@@ -128,8 +128,8 @@ const platforms = ['Android', 'iOS', 'Linux', 'macOS', 'Windows', 'Web'];
             const active = other === btn;
             other.setAttribute('aria-pressed', String(active));
             other.className = active
-              ? 'app-cat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors'
-              : 'app-cat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors';
+              ? 'app-cat-btn px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent text-on-accent cursor-pointer transition-colors'
+              : 'app-cat-btn px-3 py-1 rounded-full text-xs font-mono border border-border/80 text-muted hover:text-fg cursor-pointer transition-colors';
           });
           applyFilters();
         });
