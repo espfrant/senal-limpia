@@ -7,7 +7,7 @@
 
 Boletín web estático de actualización semanal en español sobre **minimalismo digital y privacidad práctica**, publicado en **GitHub Pages** con estética **Neo-Tokyo Night Cyberpunk** (modo oscuro y modo claro).
 
-**Web en producción:** [https://espfrant.github.io/senal-limpia/](https://espfrant.github.io/senal-limpia/) · **Feed RSS:** [/rss.xml](https://espfrant.github.io/senal-limpia/rss.xml)
+**Web en producción:** [https://espfrant.github.io/senal-limpia/](https://espfrant.github.io/senal-limpia/) · [Feed RSS](https://espfrant.github.io/senal-limpia/rss.xml)
 
 ---
 
@@ -97,7 +97,7 @@ senal-limpia/
 | `/guias/` | Manuales breves de 5–15 min filtrables por nivel (`Básico` / `Intermedio`) |
 | `/lecturas/` | Biblioteca de 12 libros, ensayos, manifiestos e investigaciones filtrables por formato, tema e idioma |
 | `/recomendaciones/` | Archivo de recursos y retos semanales |
-| `/rss.xml` | Feed RSS propio con la edición de la semana y todas las guías |
+| [Feed RSS](https://espfrant.github.io/senal-limpia/rss.xml) | Suscripción RSS propia con la edición de la semana y todas las guías |
 
 ---
 
