@@ -55,4 +55,21 @@ const recomendaciones = defineCollection({
   }),
 });
 
-export const collections = { apps, guias, recomendaciones };
+const lecturas = defineCollection({
+  loader: file('src/data/lecturas.json'),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    author: z.string(),
+    year: z.number().int(),
+    format: z.enum(['Libro', 'Ensayo', 'Manifiesto', 'Investigación']),
+    topic: z.enum(['Minimalismo', 'Privacidad', 'Atención', 'Cultura Digital']),
+    language: z.enum(['ES', 'EN']),
+    readingTime: z.string(),
+    summary: z.string(),
+    keyTakeaway: z.string(),
+    url: z.string().url(),
+  }),
+});
+
+export const collections = { apps, guias, recomendaciones, lecturas };

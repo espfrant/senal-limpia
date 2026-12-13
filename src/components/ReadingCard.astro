@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+
+export interface ReadingEntryData {
+  id: string;
+  title: string;
+  author: string;
+  year: number;
+  format: 'Libro' | 'Ensayo' | 'Manifiesto' | 'Investigación';
+  topic: 'Minimalismo' | 'Privacidad' | 'Atención' | 'Cultura Digital';
+  language: 'ES' | 'EN';
+  readingTime: string;
+  summary: string;
+  keyTakeaway: string;
+  url: string;
+}
+
+interface Props {
+  reading: ReadingEntryData;
+  featured?: boolean;
+  editionId?: string;
+}
+
+const { reading, featured = false, editionId } = Astro.props;
+---
+
+<article
+  data-reading-card
+  data-format={reading.format}
+  data-topic={reading.topic}
+  data-lang={reading.language}
+  data-search={`${reading.title} ${reading.author} ${reading.topic} ${reading.format} ${reading.summary}`.toLowerCase()}
+  class:list={[
+    'cyber-card flex flex-col justify-between p-5 w-full',
+    featured && 'border-cyan/75',
+  ]}
+>
+  <div class="space-y-3.5">
+    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-magenta font-medium">{reading.format}</span>
+        <span class="text-muted">· {reading.topic}</span>
+        <span class="text-muted">· {reading.year}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        {featured && editionId && (
+          <span class="inline-flex items-center gap-1.5 border border-lime/40 bg-lime/10 px-2 py-0.5 text-lime font-semibold">
+            <span class="signal-dot h-1.5 w-1.5 rounded-full bg-lime"></span>
+            <span>ACTIVA // {editionId}</span>
+          </span>
+        )}
+        <span
+          class:list={[
+            'px-1.5 py-0.5 border font-semibold',
+            reading.language === 'ES'
+              ? 'bg-cyan/15 text-cyan border-cyan/40'
+              : 'bg-violet/15 text-violet border-violet/40',
+          ]}
+        >
+          [{reading.language}]
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-display text-xl font-bold text-fg tracking-tight leading-snug">
+        {reading.title}
+      </h3>
+      <p class="mt-1 font-mono text-xs text-muted">{reading.author}</p>
+    </div>
+
+    <p class="text-sm text-muted leading-relaxed">{reading.summary}</p>
+
+    <p class="border-l-2 border-cyan pl-3 text-xs text-fg/85 leading-relaxed">
+      {reading.keyTakeaway}
+    </p>
+  </div>
+
+  <div class="mt-5 pt-4 border-t border-border/70 flex items-center justify-between text-xs font-mono">
+    <span class="inline-flex items-center gap-1.5 text-muted">
+      <Icon name="clock" class="w-3.5 h-3.5 text-cyan" />
+      <span>{reading.readingTime}</span>
+    </span>
+    <a
+      href={reading.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 font-semibold text-cyan hover:text-magenta transition-colors"
+    >
+      <span>Ver lectura</span>
+      <Icon name="external" class="w-3.5 h-3.5" />
+    </a>
+  </div>
+</article>

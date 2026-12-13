@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" role="img" aria-labelledby="arch-title">
+  <title id="arch-title">Señal Limpia — Arquitectura Semanal y Pipeline de Despliegue</title>
+  <defs>
+    <style>
+      .bg { fill: #0b0d17; }
+      .panel { fill: #121524; stroke: #2e385c; stroke-width: 1.5; }
+      .subcard { fill: #191e32; stroke: #2e385c; stroke-width: 1.25; }
+      .pill { fill: #191e32; stroke: #2e385c; stroke-width: 1; }
+      .title-cyan { fill: #00f0ff; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; }
+      .title-magenta { fill: #ff2a85; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; }
+      .title-lime { fill: #9eff60; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; }
+      .heading { fill: #e2e8ff; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; }
+      .subtext { fill: #8c98c2; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 10px; }
+      .pill-text { fill: #e2e8ff; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 11px; text-anchor: middle; }
+      .arrow-cyan { stroke: #00f0ff; stroke-width: 1.75; fill: none; }
+      .arrow-magenta { stroke: #ff2a85; stroke-width: 1.75; fill: none; }
+    </style>
+    <marker id="head-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00f0ff"/>
+    </marker>
+    <marker id="head-magenta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ff2a85"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect class="bg" width="1120" height="490" rx="10"/>
+
+  <!-- Tier 1: Data Sources & Content Collections (side-by-side) -->
+  <rect class="panel" x="40" y="32" width="490" height="96" rx="6"/>
+  <path d="M40 46 V32 H54" stroke="#00f0ff" stroke-width="2" fill="none"/>
+  <text class="title-cyan" x="60" y="57">01 // FUENTES EXTERNAS RSS / ATOM</text>
+  <text class="heading" x="60" y="83">8 Fuentes de Privacidad y Derechos (ES + EN)</text>
+  <text class="subtext" x="60" y="106">EFF · Privacy Guides · Proton · Tor · Mullvad · Hispasec · Genbeta · DD</text>
+
+  <rect class="panel" x="590" y="32" width="490" height="96" rx="6"/>
+  <path d="M590 46 V32 H604" stroke="#ff2a85" stroke-width="2" fill="none"/>
+  <text class="title-magenta" x="610" y="57">02 // CONTENT COLLECTIONS (ZOD)</text>
+  <text class="heading" x="610" y="83">Catálogo Curado en Repositorio</text>
+  <text class="subtext" x="610" y="106">18 Apps · 8 Guías Markdown · 12 Lecturas · 10 Retos semanales</text>
+
+  <!-- Corridor 1: Tier 1 -> Tier 2 -->
+  <line class="arrow-cyan" x1="285" y1="128" x2="285" y2="191" marker-end="url(#head-cyan)"/>
+  <rect class="pill" x="207" y="146" width="156" height="24" rx="5"/>
+  <text class="pill-text" x="285" y="162">Fetch semanal</text>
+
+  <line class="arrow-magenta" x1="835" y1="128" x2="835" y2="191" marker-end="url(#head-magenta)"/>
+  <rect class="pill" x="757" y="146" width="156" height="24" rx="5"/>
+  <text class="pill-text" x="835" y="162">Validación Zod</text>
+
+  <!-- Tier 2: GitHub Actions Pipeline -->
+  <rect class="panel" x="40" y="195" width="1040" height="122" rx="6"/>
+  <path d="M40 209 V195 H54" stroke="#00f0ff" stroke-width="2" fill="none"/>
+  <path d="M1066 317 H1080 V303" stroke="#ff2a85" stroke-width="2" fill="none"/>
+  <text class="title-cyan" x="62" y="220">03 // GITHUB ACTIONS WORKFLOW (CRON LUNES 07:00 UTC + PUSH MAIN)</text>
+
+  <!-- Step 1 -->
+  <rect class="subcard" x="62" y="234" width="290" height="68" rx="5"/>
+  <text class="heading" x="78" y="259">1. update-weekly.ts</text>
+  <text class="subtext" x="78" y="282">Sanitiza XML y guarda weekly-news.json</text>
+
+  <line class="arrow-cyan" x1="352" y1="268" x2="408" y2="268" marker-end="url(#head-cyan)"/>
+
+  <!-- Step 2 -->
+  <rect class="subcard" x="415" y="234" width="290" height="68" rx="5"/>
+  <text class="heading" x="431" y="259">2. pnpm test (node --test)</text>
+  <text class="subtext" x="431" y="282">Rotación ISO + Parser RSS/Atom</text>
+
+  <line class="arrow-cyan" x1="705" y1="268" x2="761" y2="268" marker-end="url(#head-cyan)"/>
+
+  <!-- Step 3 -->
+  <rect class="subcard" x="768" y="234" width="290" height="68" rx="5"/>
+  <text class="heading" x="784" y="259">3. pnpm build (Astro 7 + Vite)</text>
+  <text class="subtext" x="784" y="282">HTML estático + Tailwind v4 + Fuentes</text>
+
+  <!-- Corridor 2: Tier 2 -> Tier 3 -->
+  <line class="arrow-cyan" x1="560" y1="317" x2="560" y2="374" marker-end="url(#head-cyan)"/>
+  <rect class="pill" x="476" y="333" width="168" height="24" rx="5"/>
+  <text class="pill-text" x="560" y="349">deploy-pages@v5</text>
+
+  <!-- Tier 3: GitHub Pages -->
+  <rect class="panel" x="40" y="378" width="1040" height="86" rx="6"/>
+  <path d="M40 392 V378 H54" stroke="#9eff60" stroke-width="2" fill="none"/>
+  <text class="title-lime" x="62" y="403">04 // GITHUB PAGES — https://espfrant.github.io/senal-limpia/</text>
+  <text class="heading" x="62" y="429">Sitio Estático Dinámico Semanal (Neo-Tokyo Night Oscuro / Claro)</text>
+  <text class="subtext" x="62" y="450">Edición ISO · Noticias · Apps · Guías · Lecturas · Retos · /rss.xml · 0 Trackers</text>
+</svg>

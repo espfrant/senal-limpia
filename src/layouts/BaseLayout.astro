@@ -20,7 +20,8 @@ const navItems = [
   { href: '/noticias/', label: 'Noticias' },
   { href: '/apps/', label: 'Apps' },
   { href: '/guias/', label: 'Guías' },
-  { href: '/recomendaciones/', label: 'Recomendaciones' },
+  { href: '/lecturas/', label: 'Lecturas' },
+  { href: '/recomendaciones/', label: 'Retos' },
 ];
 
 const normalizedCurrent =
@@ -83,7 +84,7 @@ const normalizedCurrent =
           </span>
         </a>
 
-        <nav aria-label="Principal" class="hidden md:flex items-center gap-5">
+        <nav aria-label="Principal" class="hidden md:flex items-center gap-4">
           {
             navItems.map((item) => {
               const isActive =

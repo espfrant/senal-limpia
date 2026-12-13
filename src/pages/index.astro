@@ -17,10 +17,12 @@ const weekInfo = getIsoWeekInfo();
 const allApps = await getCollection('apps');
 const allGuides = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order);
 const allRecs = await getCollection('recomendaciones');
+const allReadings = await getCollection('lecturas');
 
 const featuredApp = pickWeeklyItem(allApps, weekInfo.weekIndex);
 const featuredGuide = pickWeeklyItem(allGuides, weekInfo.weekIndex);
 const featuredRec = pickWeeklyItem(allRecs, weekInfo.weekIndex);
+const featuredReading = pickWeeklyItem(allReadings, weekInfo.weekIndex);
 
 const topNews = snapshot.items.slice(0, 8);
 const updatedLabel = formatShortDateEs(snapshot.updatedAt);
@@ -94,10 +96,13 @@ const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
           <dd class="mt-1 font-display text-2xl font-bold text-violet">{allGuides.length}</dd>
         </div>
         <div class="border border-border/70 bg-surface-2/60 p-3">
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">// SYNC</dt>
-          <dd class="mt-1 font-display text-lg sm:text-xl font-bold text-lime">{updatedLabel}</dd>
+          <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">// LECTURAS</dt>
+          <dd class="mt-1 font-display text-2xl font-bold text-lime">{allReadings.length}</dd>
         </div>
       </dl>
+      <p class="font-mono text-[11px] text-muted">
+        Última captura RSS: <span class="text-fg">{updatedLabel}</span>
+      </p>
     </section>
 
     <!-- Reto semanal -->
@@ -151,31 +156,34 @@ const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
           <article class="cyber-card flex-1 flex flex-col justify-between border-magenta/45 p-5">
             <div class="space-y-3.5">
               <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
-                <span class="text-magenta font-medium">{featuredRec.data.kind}</span>
-                <span class="text-muted">{featuredRec.data.author}</span>
+                <span class="text-magenta font-medium">{featuredReading.data.format} · {featuredReading.data.topic}</span>
+                <span class="text-muted">[{featuredReading.data.language}]</span>
               </div>
-              <h3 class="font-display text-xl font-bold text-fg tracking-tight leading-snug">
-                {featuredRec.data.title}
-              </h3>
-              <p class="text-sm text-muted leading-relaxed">{featuredRec.data.summary}</p>
+              <div>
+                <h3 class="font-display text-xl font-bold text-fg tracking-tight leading-snug">
+                  {featuredReading.data.title}
+                </h3>
+                <p class="mt-1 font-mono text-xs text-muted">{featuredReading.data.author} · {featuredReading.data.year}</p>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">{featuredReading.data.summary}</p>
               <p class="border-l-2 border-magenta pl-3 text-xs text-fg/85 leading-relaxed">
-                {featuredRec.data.whyItMatters}
+                {featuredReading.data.keyTakeaway}
               </p>
             </div>
             <div class="mt-5 pt-4 border-t border-border/70 flex items-center justify-between text-xs font-mono">
               <a
-                href={withBase('/recomendaciones/')}
+                href={withBase('/lecturas/')}
                 class="text-muted hover:text-fg transition-colors"
               >
-                Archivo semanal
+                Ver biblioteca
               </a>
               <a
-                href={featuredRec.data.url}
+                href={featuredReading.data.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 font-semibold text-cyan hover:text-magenta transition-colors"
               >
-                <span>Visitar recurso</span>
+                <span>Ver lectura</span>
                 <Icon name="external" class="w-3.5 h-3.5" />
               </a>
             </div>

@@ -8,10 +8,12 @@ export async function GET(context: APIContext) {
   const allApps = await getCollection('apps');
   const allGuides = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order);
   const allRecs = await getCollection('recomendaciones');
+  const allReadings = await getCollection('lecturas');
 
   const featuredApp = pickWeeklyItem(allApps, weekInfo.weekIndex);
   const featuredGuide = pickWeeklyItem(allGuides, weekInfo.weekIndex);
   const featuredRec = pickWeeklyItem(allRecs, weekInfo.weekIndex);
+  const featuredReading = pickWeeklyItem(allReadings, weekInfo.weekIndex);
 
   const site = context.site ?? new URL('https://espfrant.github.io');
   const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -24,7 +26,7 @@ export async function GET(context: APIContext) {
       {
         title: `Edición ${weekInfo.editionId}: ${featuredRec.data.challengeTitle}`,
         pubDate: new Date(weekInfo.weekStartIso),
-        description: `Reto semanal: ${featuredRec.data.challengeAction} · App destacada: ${featuredApp.data.name} · Guía: ${featuredGuide.data.title}`,
+        description: `Reto semanal: ${featuredRec.data.challengeAction} · App destacada: ${featuredApp.data.name} · Guía: ${featuredGuide.data.title} · Lectura: ${featuredReading.data.title}`,
         link: `${base}/`,
       },
       ...allGuides.map((guide) => ({
