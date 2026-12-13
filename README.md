@@ -3,11 +3,11 @@
 [![Astro 7](https://img.shields.io/badge/Astro-7.5-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Live-00F0FF?logo=github&logoColor=white)](https://espfrant.github.io/senal-limpia/)
-[![Zero Trackers](https://img.shields.io/badge/Privacidad-0_Trackers-9EFF60)](https://espfrant.github.io/senal-limpia/rss.xml)
+[![Zero Trackers](https://img.shields.io/badge/Privacidad-0_Trackers-9EFF60)](https://espfrant.github.io/senal-limpia/)
 
 Boletín web estático de actualización semanal en español sobre **minimalismo digital y privacidad práctica**, publicado en **GitHub Pages** con estética **Neo-Tokyo Night Cyberpunk** (modo oscuro y modo claro).
 
-**Web en producción:** [https://espfrant.github.io/senal-limpia/](https://espfrant.github.io/senal-limpia/) · [Feed RSS](https://espfrant.github.io/senal-limpia/rss.xml)
+> 🌐 **Web en producción:** [https://espfrant.github.io/senal-limpia/](https://espfrant.github.io/senal-limpia/)
 
 ---
 
