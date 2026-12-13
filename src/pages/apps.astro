@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from '../components/AppCard.astro';
+
+const allApps = await getCollection('apps');
+const categories = Array.from(new Set(allApps.map((entry) => entry.data.category)));
+const platforms = ['Android', 'iOS', 'Linux', 'macOS', 'Windows', 'Web'];
+---
+
+<BaseLayout
+  title="Directorio de apps — Señal Limpia"
+  description="Alternativas abiertas y privadas a servicios cotidianos: mensajería, navegación, correo, contraseñas, mapas y foco."
+  currentPath="/apps/"
+>
+  <div class="space-y-8">
+    <header class="space-y-3">
+      <p class="text-xs font-mono uppercase tracking-wider text-accent">Catálogo curado</p>
+      <h1 class="text-3xl font-extrabold tracking-tight text-fg">
+        Apps y herramientas para proteger tu privacidad
+      </h1>
+      <p class="text-muted max-w-2xl">
+        Alternativas prácticas y auditables organizadas por categoría y por el servicio comercial que reemplazan. Prueba a buscar <code class="font-mono text-xs text-purple">WhatsApp</code>, <code class="font-mono text-xs text-purple">Gmail</code> o <code class="font-mono text-xs text-purple">Chrome</code>.
+      </p>
+    </header>
+
+    <section class="rounded-2xl border border-border/75 bg-surface/75 p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between">
+        <div class="relative flex-1 max-w-md">
+          <label for="apps-search" class="sr-only">Buscar app o alternativa que reemplaza</label>
+          <input
+            id="apps-search"
+            type="search"
+            placeholder="Buscar app o qué reemplaza (ej. Google Photos, Chrome)..."
+            class="w-full rounded-xl border border-border bg-bg-elevated px-3.5 py-2 text-sm text-fg placeholder:text-muted focus:outline-none focus:border-accent"
+          />
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label for="apps-platform" class="text-xs font-mono text-muted">Plataforma:</label>
+          <select
+            id="apps-platform"
+            class="rounded-lg border border-border bg-bg-elevated px-3 py-1.5 text-xs font-mono text-fg focus:outline-none focus:border-accent"
+          >
+            <option value="all">Todas</option>
+            {platforms.map((platform) => <option value={platform}>{platform}</option>)}
+          </select>
+          <span id="apps-count" class="text-xs font-mono text-cyan shrink-0">
+            {allApps.length} apps
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+        <button
+          type="button"
+          data-cat="all"
+          aria-pressed="true"
+          class="app-cat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors"
+        >
+          Todas
+        </button>
+        {
+          categories.map((cat) => (
+            <button
+              type="button"
+              data-cat={cat}
+              aria-pressed="false"
+              class="app-cat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <div id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {allApps.map((entry) => <AppCard app={entry.data} />)}
+    </div>
+
+    <p id="apps-empty" class="hidden rounded-2xl border border-border/70 bg-surface/60 p-8 text-center text-sm text-muted">
+      Ninguna herramienta coincide con tu búsqueda actual.
+    </p>
+  </div>
+
+  <script is:inline>
+    (() => {
+      let currentCat = 'all';
+      let currentPlatform = 'all';
+      let searchQuery = '';
+
+      const catButtons = document.querySelectorAll('.app-cat-btn');
+      const platformSelect = document.getElementById('apps-platform');
+      const searchInput = document.getElementById('apps-search');
+      const cards = document.querySelectorAll('#apps-grid [data-app-card]');
+      const countEl = document.getElementById('apps-count');
+      const emptyEl = document.getElementById('apps-empty');
+
+      const applyFilters = () => {
+        let visible = 0;
+        const q = searchQuery.trim().toLowerCase();
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          const platforms = (card.getAttribute('data-platforms') || '').split(',');
+          const haystack = card.getAttribute('data-search') || '';
+
+          const matchCat = currentCat === 'all' || cat === currentCat;
+          const matchPlatform = currentPlatform === 'all' || platforms.includes(currentPlatform);
+          const matchQuery = !q || haystack.includes(q);
+
+          const show = matchCat && matchPlatform && matchQuery;
+          card.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = `${visible} app${visible === 1 ? '' : 's'}`;
+        }
+        emptyEl?.classList.toggle('hidden', visible > 0);
+      };
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.getAttribute('data-cat') || 'all';
+          catButtons.forEach((other) => {
+            const active = other === btn;
+            other.setAttribute('aria-pressed', String(active));
+            other.className = active
+              ? 'app-cat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors'
+              : 'app-cat-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors';
+          });
+          applyFilters();
+        });
+      });
+
+      platformSelect?.addEventListener('change', () => {
+        currentPlatform = platformSelect.value;
+        applyFilters();
+      });
+
+      searchInput?.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        applyFilters();
+      });
+    })();
+  </script>
+</BaseLayout>

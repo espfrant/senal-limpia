@@ -1,0 +1,122 @@
+[
+  {
+    "id": "minimalismo-digital",
+    "title": "Minimalismo digital",
+    "author": "Cal Newport",
+    "kind": "Libro",
+    "summary": "Un marco práctico para usar la tecnología con intención en lugar de ceder la atención al diseño persuasivo de las aplicaciones.",
+    "whyItMatters": "Propone una limpieza tecnológica de 30 días seguida de una reintroducción selectiva basada en valores reales, no en el miedo a perderse algo.",
+    "url": "https://calnewport.com/writing/",
+    "challengeTitle": "7 días sin notificaciones no humanas",
+    "challengeAction": "Desactiva todas las notificaciones salvo llamadas, calendario y mensajes directos de personas reales durante una semana entera.",
+    "challengeMetric": "Revisa tu tiempo de pantalla al séptimo día y anota qué avisos realmente echaste de menos."
+  },
+  {
+    "id": "privacy-guides",
+    "title": "Privacy Guides",
+    "author": "Comunidad Privacy Guides",
+    "kind": "Recurso",
+    "summary": "El directorio técnico de referencia mantenido por voluntarios para evaluar software de privacidad según modelos de amenaza reales.",
+    "whyItMatters": "Evita recomendaciones patrocinadas: cada herramienta incluida debe superar criterios transparentes de auditoría, cifrado y gobernanza.",
+    "url": "https://www.privacyguides.org/",
+    "challengeTitle": "Auditoría de navegador y extensiones",
+    "challengeAction": "Elimina extensiones que no reconozcas o no hayas usado en 30 días y deja solo un bloqueador confiable como uBlock Origin.",
+    "challengeMetric": "Menos de 4 extensiones activas y aislamiento de cookies activado."
+  },
+  {
+    "id": "data-detox-kit",
+    "title": "Data Detox Kit",
+    "author": "Tactical Tech",
+    "kind": "Recurso",
+    "summary": "Guía visual y paso a paso para reducir tu rastro de datos en móviles, navegadores y redes sociales sin conocimientos avanzados.",
+    "whyItMatters": "Traduce la privacidad en rutinas de cinco minutos comprensibles para cualquier persona, ideal para compartir con familia o amistades.",
+    "url": "https://datadetoxkit.org/es/home",
+    "challengeTitle": "Limpieza de permisos del teléfono",
+    "challengeAction": "Revisa los permisos de ubicación, micrófono y cámara de tu móvil y cámbialos a 'Solo mientras se usa' o 'Denegar'.",
+    "challengeMetric": "Cero aplicaciones con ubicación en segundo plano salvo mapas o emergencia."
+  },
+  {
+    "id": "vigilancia-capitalismo",
+    "title": "La era del capitalismo de la vigilancia",
+    "author": "Shoshana Zuboff",
+    "kind": "Libro",
+    "summary": "Investigación exhaustiva sobre cómo la extracción de datos conductuales se convirtió en el modelo económico dominante de internet.",
+    "whyItMatters": "Entender el incentivo económico detrás de los productos 'gratuitos' vuelve obvia la necesidad de alternativas sostenibles y abiertas.",
+    "url": "https://news.harvard.edu/gazette/story/2019/03/harvard-professor-says-surveillance-capitalism-is-undermining-democracy/",
+    "challengeTitle": "Semana de búsqueda sin perfilado",
+    "challengeAction": "Cambia el buscador predeterminado de tus dispositivos a DuckDuckGo, Startpage o Kagi y borra el historial de búsqueda de tu cuenta principal.",
+    "challengeMetric": "7 días seguidos consultando la web sin rastreo personalizado."
+  },
+  {
+    "id": "no-algo",
+    "title": "Against Algorithms — RSS como salida",
+    "author": "EFF & Web Abierta",
+    "kind": "Ensayo",
+    "summary": "Por qué volver a fuentes cronológicas elegidas por ti (RSS, boletines limpios y marcadores) devuelve calma y criterio frente al feed infinito.",
+    "whyItMatters": "Un lector RSS no optimiza tu indignación ni mide cuántos milisegundos dudas antes de hacer scroll: termina cuando lees lo que querías.",
+    "url": "https://www.eff.org/deeplinks/2023/03/how-escape-algorithmic-feeds",
+    "challengeTitle": "Dieta de feeds cronológicos",
+    "challengeAction": "Sustituye el scroll matinal en redes por 5 sitios o newsletters leídos mediante RSS (NetNewsWire, Thunderbird o Feeder).",
+    "challengeMetric": "Cero aperturas de feeds algorítmicos antes de mediodía durante 7 días."
+  },
+  {
+    "id": "humane-tech",
+    "title": "Ledger of Harms & Diseño Ético",
+    "author": "Center for Humane Technology",
+    "kind": "Proyecto",
+    "summary": "Catálogo documentado de patrones oscuros, recompensas variables y métricas de retención que fragmentan la atención.",
+    "whyItMatters": "Reconocer un patrón manipulador (puntos rojos, rachas artificiales, reproducción automática) desactiva gran parte de su efecto.",
+    "url": "https://www.humanetech.com/",
+    "challengeTitle": "Pantalla en escala de grises",
+    "challengeAction": "Activa el filtro de escala de grises en tu teléfono entre las 21:00 y las 08:00 y desactiva la reproducción automática en vídeo.",
+    "challengeMetric": "Dejar el móvil fuera del dormitorio al menos 5 noches esta semana."
+  },
+  {
+    "id": "ssd-eff",
+    "title": "Surveillance Self-Defense",
+    "author": "Electronic Frontier Foundation",
+    "kind": "Recurso",
+    "summary": "Manual práctico en múltiples idiomas para aprender modelado de amenazas y proteger comunicaciones cotidianas.",
+    "whyItMatters": "La privacidad no es todo o nada: enseña a invertir energía en los riesgos que realmente importan en tu contexto.",
+    "url": "https://ssd.eff.org/es",
+    "challengeTitle": "Activar segundo factor sin SMS",
+    "challengeAction": "Migra el 2FA de tus tres cuentas más críticas (correo, banco, gestor) de SMS a una app TOTP local (Ente Auth o Aegis).",
+    "challengeMetric": "Cero cuentas principales protegidas únicamente con SMS."
+  },
+  {
+    "id": "switching-software",
+    "title": "Switching.software",
+    "author": "Comunidad ética",
+    "kind": "Proyecto",
+    "summary": "Índice directo de alternativas éticas, comprensibles y fáciles de adoptar para reemplazar servicios cotidianos invasivos.",
+    "whyItMatters": "Demuestra que dejar una plataforma gigante no requiere renunciar a la utilidad, sino elegir herramientas más honestas.",
+    "url": "https://switching.software/",
+    "challengeTitle": "Migrar una sola app cotidiana",
+    "challengeAction": "Elige una categoría (mapas, notas o correo temporal) y usa exclusivamente su alternativa privada durante 7 días.",
+    "challengeMetric": "1 hábito digital migrado de forma permanente al final de la semana."
+  },
+  {
+    "id": "privacy-is-power",
+    "title": "Privacy Is Power",
+    "author": "Carissa Véliz",
+    "kind": "Libro",
+    "summary": "Argumento claro sobre cómo los datos personales otorgan poder asimétrico y por qué proteger la privacidad es un acto cívico colectivo.",
+    "whyItMatters": "Desmonta el mito de 'no tengo nada que ocultar' explicando cómo los datos agregados afectan precios, seguros y decisiones públicas.",
+    "url": "https://www.penguin.co.uk/books/440120/privacy-is-power-by-veliz-carissa/9781529156171",
+    "challengeTitle": "Poda de cuentas olvidadas",
+    "challengeAction": "Busca en tu buzón palabras como 'bienvenido' o 'confirma tu cuenta' y elimina 10 cuentas antiguas que ya no utilizas.",
+    "challengeMetric": "10 cuentas cerradas y 10 boletines comerciales cancelados."
+  },
+  {
+    "id": "tosdr",
+    "title": "Terms of Service; Didn't Read (ToS;DR)",
+    "author": "Comunidad ToS;DR",
+    "kind": "Proyecto",
+    "summary": "Proyecto colaborativo que resume en puntos concretos y calificaciones de la A a la E las políticas de privacidad reales de cientos de webs.",
+    "whyItMatters": "Permite saber en 15 segundos si un servicio vende datos a terceros o conserva contenido borrado antes de crear una cuenta.",
+    "url": "https://tosdr.org/",
+    "challengeTitle": "Regla del alias antes de registrarte",
+    "challengeAction": "Antes de abrir cualquier cuenta nueva esta semana, genera un alias único y comprueba la ficha del servicio en ToS;DR.",
+    "challengeMetric": "Cero registros nuevos con tu correo personal principal."
+  }
+]

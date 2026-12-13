@@ -1,0 +1,257 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ChallengeBanner from '../components/ChallengeBanner.astro';
+import AppCard from '../components/AppCard.astro';
+import GuideCard from '../components/GuideCard.astro';
+import NewsRow from '../components/NewsRow.astro';
+import newsSnapshot from '../data/weekly-news.json';
+import type { WeeklyNewsSnapshot } from '../lib/rss-parser';
+import { formatShortDateEs, getIsoWeekInfo, pickWeeklyItem } from '../lib/weekly';
+import { withBase } from '../lib/url';
+
+const snapshot = newsSnapshot as WeeklyNewsSnapshot;
+const weekInfo = getIsoWeekInfo();
+
+const allApps = await getCollection('apps');
+const allGuides = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order);
+const allRecs = await getCollection('recomendaciones');
+
+const featuredApp = pickWeeklyItem(allApps, weekInfo.weekIndex);
+const featuredGuide = pickWeeklyItem(allGuides, weekInfo.weekIndex);
+const featuredRec = pickWeeklyItem(allRecs, weekInfo.weekIndex);
+
+const topNews = snapshot.items.slice(0, 8);
+const updatedLabel = formatShortDateEs(snapshot.updatedAt);
+const nextRotationLabel = formatShortDateEs(weekInfo.nextRotationIso);
+---
+
+<BaseLayout currentPath="/">
+  <div class="space-y-12">
+    <!-- Hero edición semanal -->
+    <section class="rounded-3xl border border-border/80 bg-bg-elevated/90 p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+        <span class="px-3 py-1 rounded-full bg-accent text-on-accent font-semibold">
+          EDICIÓN SEMANA {String(weekInfo.isoWeek).padStart(2, '0')} · {weekInfo.isoYear}
+        </span>
+        <span class="px-3 py-1 rounded-full bg-surface border border-border/75 text-cyan">
+          {weekInfo.formattedRangeEs}
+        </span>
+        <span class="px-3 py-1 rounded-full bg-surface border border-border/75 text-muted">
+          Próxima rotación: {nextRotationLabel}
+        </span>
+      </div>
+
+      <div class="space-y-3 max-w-3xl">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-fg leading-[1.12]">
+          Minimalismo digital y privacidad práctica, sin ruido ni rastreadores.
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed">
+          Cada lunes rotamos el reto semanal, destacamos una herramienta abierta y una guía accionable, y recogemos lo más relevante de {snapshot.sourcesActive} fuentes de privacidad y derechos digitales.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href={withBase('/apps/')}
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-on-accent text-sm font-semibold hover:opacity-90 transition-opacity"
+        >
+          <Icon name="layers" class="w-4 h-4" />
+          <span>Explorar directorio de apps</span>
+        </a>
+        <a
+          href={withBase('/guias/')}
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-fg text-sm font-semibold hover:border-purple/60 hover:text-purple transition-colors"
+        >
+          <Icon name="book" class="w-4 h-4 text-purple" />
+          <span>Ver todas las guías</span>
+        </a>
+        <a
+          href={withBase('/noticias/')}
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border/70 bg-transparent text-muted text-sm font-medium hover:text-fg hover:border-border transition-colors"
+        >
+          <span>Radar completo</span>
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-border/60 text-xs">
+        <div class="rounded-xl bg-surface/70 border border-border/60 p-3">
+          <dt class="font-mono text-muted">Noticias activas</dt>
+          <dd class="mt-1 text-lg font-bold font-mono text-cyan">{snapshot.items.length}</dd>
+        </div>
+        <div class="rounded-xl bg-surface/70 border border-border/60 p-3">
+          <dt class="font-mono text-muted">Apps auditadas</dt>
+          <dd class="mt-1 text-lg font-bold font-mono text-accent">{allApps.length}</dd>
+        </div>
+        <div class="rounded-xl bg-surface/70 border border-border/60 p-3">
+          <dt class="font-mono text-muted">Guías prácticas</dt>
+          <dd class="mt-1 text-lg font-bold font-mono text-purple">{allGuides.length}</dd>
+        </div>
+        <div class="rounded-xl bg-surface/70 border border-border/60 p-3">
+          <dt class="font-mono text-muted">Última captura</dt>
+          <dd class="mt-1 text-sm sm:text-base font-bold font-mono text-green">{updatedLabel}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Reto semanal -->
+    <ChallengeBanner
+      editionId={weekInfo.editionId}
+      challengeTitle={featuredRec.data.challengeTitle}
+      challengeAction={featuredRec.data.challengeAction}
+      challengeMetric={featuredRec.data.challengeMetric}
+    />
+
+    <!-- Trío destacado de la semana -->
+    <section aria-labelledby="seleccion-semanal" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-purple">Selección de la semana</p>
+          <h2 id="seleccion-semanal" class="text-2xl font-bold tracking-tight text-fg">
+            App, guía y lectura destacadas
+          </h2>
+        </div>
+        <span class="text-xs font-mono text-muted">Rotación determinista · {weekInfo.editionId}</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="flex flex-col space-y-2">
+          <span class="text-xs font-mono text-accent px-1">01 · App de la semana</span>
+          <div class="flex-1 flex">
+            <AppCard app={featuredApp.data} featured={true} />
+          </div>
+        </div>
+
+        <div class="flex flex-col space-y-2">
+          <span class="text-xs font-mono text-purple px-1">02 · Guía de la semana</span>
+          <div class="flex-1 flex">
+            <GuideCard
+              slug={featuredGuide.id}
+              title={featuredGuide.data.title}
+              summary={featuredGuide.data.summary}
+              category={featuredGuide.data.category}
+              level={featuredGuide.data.level}
+              readMinutes={featuredGuide.data.readMinutes}
+              featured={true}
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col space-y-2">
+          <span class="text-xs font-mono text-amber px-1">03 · Lectura o recurso</span>
+          <article class="flex-1 flex flex-col justify-between rounded-2xl border border-amber/40 bg-surface p-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber/15 text-amber border border-amber/30">
+                  {featuredRec.data.kind}
+                </span>
+                <span class="text-muted">{featuredRec.data.author}</span>
+              </div>
+              <h3 class="text-lg font-bold text-fg tracking-tight">{featuredRec.data.title}</h3>
+              <p class="text-sm text-muted leading-relaxed">{featuredRec.data.summary}</p>
+              <div class="rounded-xl bg-bg-elevated/80 border border-border/60 p-3 text-xs text-fg/90 leading-relaxed">
+                <span class="font-mono text-amber font-semibold">Por qué importa:</span> {featuredRec.data.whyItMatters}
+              </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-border/50 flex items-center justify-between text-xs">
+              <a
+                href={withBase('/recomendaciones/')}
+                class="font-medium text-muted hover:text-fg transition-colors"
+              >
+                Archivo semanal
+              </a>
+              <a
+                href={featuredRec.data.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-cyan transition-colors"
+              >
+                <span>Visitar recurso</span>
+                <Icon name="external" class="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Radar de noticias -->
+    <section aria-labelledby="radar-portada" class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-cyan">Actualidad RSS</p>
+          <h2 id="radar-portada" class="text-2xl font-bold tracking-tight text-fg">
+            Radar de privacidad y seguridad
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2" role="group" aria-label="Filtrar noticias por idioma">
+          <button
+            type="button"
+            data-home-lang="all"
+            aria-pressed="true"
+            class="home-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors"
+          >
+            Todas
+          </button>
+          <button
+            type="button"
+            data-home-lang="es"
+            aria-pressed="false"
+            class="home-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-surface border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            data-home-lang="en"
+            aria-pressed="false"
+            class="home-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-surface border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+          >
+            EN
+          </button>
+        </div>
+      </div>
+
+      <div id="home-news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {topNews.map((item) => <NewsRow item={item} compact={true} />)}
+      </div>
+
+      <div class="flex justify-end">
+        <a
+          href={withBase('/noticias/')}
+          class="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-cyan transition-colors"
+        >
+          <span>Ver las {snapshot.items.length} noticias del radar semanal</span>
+          <Icon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('.home-lang-btn');
+      const cards = document.querySelectorAll('#home-news-grid [data-news-item]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-home-lang') || 'all';
+          buttons.forEach((other) => {
+            const active = other === btn;
+            other.setAttribute('aria-pressed', String(active));
+            other.className = active
+              ? 'home-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors'
+              : 'home-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-surface border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors';
+          });
+          cards.forEach((card) => {
+            const matches = lang === 'all' || card.getAttribute('data-lang') === lang;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

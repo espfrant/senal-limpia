@@ -1,0 +1,262 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title = 'Señal Limpia — Minimalismo digital y privacidad práctica',
+  description = 'Boletín web semanal en español sobre minimalismo digital, privacidad cotidiana, noticias curadas y herramientas abiertas. Cero rastreadores.',
+  currentPath = '/',
+} = Astro.props;
+
+const navItems = [
+  { href: '/', label: 'Edición' },
+  { href: '/noticias/', label: 'Noticias' },
+  { href: '/apps/', label: 'Apps' },
+  { href: '/guias/', label: 'Guías' },
+  { href: '/recomendaciones/', label: 'Recomendaciones' },
+];
+
+const normalizedCurrent =
+  currentPath === '/' ? '/' : `/${currentPath.replace(/^\/+|\/+$/g, '')}/`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Señal Limpia RSS"
+      href={withBase('/rss.xml')}
+    />
+    <script is:inline>
+      (() => {
+        const key = 'senal-limpia-theme';
+        const saved = localStorage.getItem(key);
+        const prefersLight =
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : prefersLight
+              ? 'light'
+              : 'dark';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-bg text-fg">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-accent focus:text-on-accent focus:text-sm focus:font-semibold"
+    >
+      Saltar al contenido
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-border/60 bg-bg/85 backdrop-blur-md">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a
+          href={withBase('/')}
+          class="flex items-center gap-2.5 text-fg hover:text-accent transition-colors shrink-0"
+        >
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-surface border border-border/80 text-accent">
+            <Icon name="shield" class="w-4 h-4" />
+          </span>
+          <span class="font-bold tracking-tight text-base sm:text-lg">Señal Limpia</span>
+        </a>
+
+        <nav aria-label="Principal" class="hidden md:flex items-center gap-1">
+          {
+            navItems.map((item) => {
+              const isActive =
+                item.href === '/'
+                  ? normalizedCurrent === '/'
+                  : normalizedCurrent.startsWith(item.href);
+              return (
+                <a
+                  href={withBase(item.href)}
+                  aria-current={isActive ? 'page' : undefined}
+                  class:list={[
+                    'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+                    isActive
+                      ? 'bg-accent/15 text-accent border border-accent/30'
+                      : 'text-muted hover:text-fg hover:bg-surface/70 border border-transparent',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            href={withBase('/rss.xml')}
+            aria-label="Feed RSS"
+            title="Suscribirse por RSS"
+            class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/70 bg-surface/60 text-xs font-mono text-muted hover:text-cyan hover:border-cyan/50 transition-colors"
+          >
+            <Icon name="rss" class="w-3.5 h-3.5 text-amber" />
+            <span>RSS</span>
+          </a>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-label="Cambiar entre tema oscuro y claro"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/80 bg-surface hover:border-accent/60 text-xs sm:text-sm font-medium text-fg transition-colors cursor-pointer"
+          >
+            <span id="theme-icon-sun" class="hidden text-amber">
+              <Icon name="sun" class="w-4 h-4" />
+            </span>
+            <span id="theme-icon-moon" class="hidden text-cyan">
+              <Icon name="moon" class="w-4 h-4" />
+            </span>
+            <span id="theme-label">Tema</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-border/80 bg-surface text-fg hover:border-accent/60 transition-colors cursor-pointer"
+          >
+            <span id="mobile-icon-open">
+              <Icon name="menu" class="w-5 h-5" />
+            </span>
+            <span id="mobile-icon-close" class="hidden">
+              <Icon name="x" class="w-5 h-5" />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <nav
+        id="mobile-menu"
+        aria-label="Menú móvil"
+        class="hidden md:hidden border-t border-border/60 bg-bg-elevated px-4 py-3 space-y-1"
+      >
+        {
+          navItems.map((item) => {
+            const isActive =
+              item.href === '/'
+                ? normalizedCurrent === '/'
+                : normalizedCurrent.startsWith(item.href);
+            return (
+              <a
+                href={withBase(item.href)}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'block px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                  isActive
+                    ? 'bg-accent/15 text-accent'
+                    : 'text-muted hover:text-fg hover:bg-surface',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+        <a
+          href={withBase('/rss.xml')}
+          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-muted hover:text-fg hover:bg-surface"
+        >
+          <Icon name="rss" class="w-4 h-4 text-amber" />
+          <span>Feed RSS</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="contenido-principal" class="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-border/60 bg-bg-elevated/60">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-muted">
+        <div class="space-y-1">
+          <p class="font-medium text-fg">Señal Limpia · Minimalismo digital y privacidad práctica</p>
+          <p class="text-xs">
+            Cero analíticas, cero cookies de seguimiento y fuentes autoalojadas. Rotación automática cada lunes.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
+          <a href={withBase('/rss.xml')} class="hover:text-cyan transition-colors">
+            /rss.xml
+          </a>
+          <a
+            href="https://github.com/espfrant/senal-limpia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 hover:text-accent transition-colors"
+          >
+            <span>Código en GitHub</span>
+            <Icon name="external" class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const storageKey = 'senal-limpia-theme';
+        const root = document.documentElement;
+        const btn = document.getElementById('theme-toggle');
+        const sun = document.getElementById('theme-icon-sun');
+        const moon = document.getElementById('theme-icon-moon');
+        const label = document.getElementById('theme-label');
+
+        const syncThemeUi = (theme) => {
+          if (theme === 'light') {
+            sun?.classList.add('hidden');
+            moon?.classList.remove('hidden');
+            if (label) label.textContent = 'Oscuro';
+          } else {
+            moon?.classList.add('hidden');
+            sun?.classList.remove('hidden');
+            if (label) label.textContent = 'Claro';
+          }
+        };
+
+        syncThemeUi(root.dataset.theme || 'dark');
+
+        btn?.addEventListener('click', () => {
+          const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+          root.dataset.theme = next;
+          localStorage.setItem(storageKey, next);
+          syncThemeUi(next);
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('mobile-icon-open');
+        const iconClose = document.getElementById('mobile-icon-close');
+
+        menuBtn?.addEventListener('click', () => {
+          const isOpen = !menu?.classList.contains('hidden');
+          menu?.classList.toggle('hidden', isOpen);
+          iconOpen?.classList.toggle('hidden', !isOpen);
+          iconClose?.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      })();
+    </script>
+  </body>
+</html>

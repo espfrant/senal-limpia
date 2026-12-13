@@ -1,0 +1,369 @@
+{
+  "editionId": "2026-W50",
+  "updatedAt": "2026-12-13T17:22:39.656Z",
+  "nextRotationAt": "2026-12-14T07:00:00.000Z",
+  "sourcesActive": 8,
+  "sourcesTotal": 8,
+  "items": [
+    {
+      "id": "eff-1aov7os",
+      "title": "Certbot 5.11.0, Out Now, Strengthens the Web’s Encryption",
+      "url": "https://www.eff.org/deeplinks/2026/12/certbot-5110-out-now-strengthens-webs-encryption",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-11T20:12:41.000Z",
+      "summary": "Last week we wrote about the changes to the security of popular encryption algorithms and how we were prioritizing getting Certbot users onto stronger certificates . On Tuesday, we followed through with the…"
+    },
+    {
+      "id": "eff-6ybb95",
+      "title": "The U.S. Combined Federal Campaign Is Back",
+      "url": "https://www.eff.org/deeplinks/2026/12/cfc-back-year",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-11T17:23:06.000Z",
+      "summary": "In a surprise twist, the U.S. Office of Personnel Management (OPM) has brought the Combined Federal Campaign (CFC) back for 2026 . If you are a government employee or retiree, now is the time to make your…"
+    },
+    {
+      "id": "eff-ajno6o",
+      "title": "Unofficial “Recomps” of Grand Theft Auto 6 Spotlight the Need For Stronger User Rights",
+      "url": "https://www.eff.org/deeplinks/2026/12/unofficial-recomps-grand-theft-auto-6-spotlight-need-stronger-user-rights",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-10T23:15:22.000Z",
+      "summary": "The recent blockbuster release of Grand Theft Auto VI kicked off a frenzy of unofficial efforts to make the game playable on desktop computers. Predictably, this has launched a cat-and-mouse game between GTA’s…"
+    },
+    {
+      "id": "eff-1yxq8m8",
+      "title": "EFF Fights for the Right to Post Repair Guides Online",
+      "url": "https://www.eff.org/deeplinks/2026/12/eff-fights-right-post-repair-guides-online",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-10T21:48:27.000Z",
+      "summary": "When crucial medical devices break, people should be able to fix them. iFixit , an EFF ally, provides the public with the information necessary to do so. iFixit’s Repair Guide Database contains repair guides…"
+    },
+    {
+      "id": "eff-1dpzljc",
+      "title": "Congress Can Learn Lessons From a Video Privacy Law Passed in the 1980s",
+      "url": "https://www.eff.org/deeplinks/2026/12/congress-can-learn-lessons-video-privacy-law-passed-1980s",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-10T21:45:25.000Z",
+      "summary": "The 1988 Video Privacy Protection Act (VPPA) was passed long before the modern internet, but it should serve as a model for a future comprehensive consumer privacy law to protect all personal data. The VPPA…"
+    },
+    {
+      "id": "proton-b0a068",
+      "title": "No caller ID: What it means and how to protect yourself from phone scams",
+      "url": "https://proton.me/blog/no-caller-id",
+      "sourceId": "proton",
+      "sourceName": "Proton Blog",
+      "lang": "en",
+      "publishedAt": "2026-12-10T14:58:13.000Z",
+      "summary": "No Caller ID means the caller chose to hide their number. Learn how it differs from Unknown Caller and how to block scam calls."
+    },
+    {
+      "id": "proton-huo8f1",
+      "title": "For the love of the game, don’t break the internet",
+      "url": "https://proton.me/blog/eu-piracy-watch-list",
+      "sourceId": "proton",
+      "sourceName": "Proton Blog",
+      "lang": "en",
+      "publishedAt": "2026-12-10T11:51:51.000Z",
+      "summary": "Football rights holders want Proton VPN on the EU Piracy Watch List. Piracy is a real problem, but blanket blocking is the wrong fix. Read our response."
+    },
+    {
+      "id": "proton-198sz59",
+      "title": "Build more, keep it yours with Lumo Code and API",
+      "url": "https://proton.me/blog/lumo-code-api",
+      "sourceId": "proton",
+      "sourceName": "Proton Blog",
+      "lang": "en",
+      "publishedAt": "2026-12-10T10:53:49.000Z",
+      "summary": "Build with AI while keeping your code and ideas private. Lumo Code works on your projects, and the Lumo API brings private AI into your own apps and tools."
+    },
+    {
+      "id": "proton-1v90c6m",
+      "title": "Five gifts that threaten your privacy",
+      "url": "https://proton.me/blog/worst-christmas-gifts-for-privacy",
+      "sourceId": "proton",
+      "sourceName": "Proton Blog",
+      "lang": "en",
+      "publishedAt": "2026-12-08T20:21:25.000Z",
+      "summary": "Some popular Christmas gifts collect far more personal data than you might expect. Find out what they know and how to protect your privacy."
+    },
+    {
+      "id": "proton-1fi7aln",
+      "title": "What Cerber, WannaCry, and Qilin teach businesses about ransomware",
+      "url": "https://proton.me/business/blog/major-ransomware-attacks-lessons",
+      "sourceId": "proton",
+      "sourceName": "Proton Blog",
+      "lang": "en",
+      "publishedAt": "2026-12-08T18:12:28.000Z",
+      "summary": "Cerber ransomware, WannaCry in the UK, and Qilin’s attack on NHS blood testing: what businesses can learn from each case."
+    },
+    {
+      "id": "tor-gn6fr2",
+      "title": "New Release: Tor Browser 16.0.4",
+      "url": "https://blog.torproject.org/new-release-tor-browser-1604/",
+      "sourceId": "tor",
+      "sourceName": "Tor Project",
+      "lang": "en",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "summary": "Tor Browser 16.0.4 is now available from the Tor Browser download page and also from our distribution directory . This version includes important security updates to Firefox. Send us your feedback If you find…"
+    },
+    {
+      "id": "tor-160n9hk",
+      "title": "New Release: Tails 7.19",
+      "url": "https://blog.torproject.org/new-release-tails-7_19/",
+      "sourceId": "tor",
+      "sourceName": "Tor Project",
+      "lang": "en",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "summary": "New feature Warn when the Persistent Storage is getting full. Changes and updates Update Tor Browser to 16.0.4 . Update the Tor client to 0.4.9.18. Update the Linux kernel to 6.12.121. Update LibreOffice from…"
+    },
+    {
+      "id": "mullvad-9b0h3q",
+      "title": "The new post-quantum guidance",
+      "url": "https://www.mullvad.net/en/blog/2026/12/7/the-new-post-quantum-guidance/",
+      "sourceId": "mullvad",
+      "sourceName": "Mullvad Blog",
+      "lang": "en",
+      "publishedAt": "2026-12-07T15:32:50.940Z",
+      "summary": "Last week many heavyweight organizations in cryptography made strong recommendations to urgently move to post quantum cryptography (PQC), that is cryptographic algorithms that are safe from attacks made by…"
+    },
+    {
+      "id": "tor-1ed1lnw",
+      "title": "New Alpha Release: Tor Browser 17.0a1",
+      "url": "https://blog.torproject.org/new-alpha-release-tor-browser-170a1/",
+      "sourceId": "tor",
+      "sourceName": "Tor Project",
+      "lang": "en",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "summary": "Tor Browser 17.0a1 is now available from the Tor Browser download page and also from our distribution directory . This is our first alpha release from the 17.0 series. ⚠️ Reminder : The Tor Browser Alpha…"
+    },
+    {
+      "id": "tor-ln00hd",
+      "title": "Arti 2.9.0 released",
+      "url": "https://blog.torproject.org/arti_2_9_0_released/",
+      "sourceId": "tor",
+      "sourceName": "Tor Project",
+      "lang": "en",
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "summary": "Arti is our ongoing project to create a next-generation Tor implementation in Rust. We're happy to announce the latest release, Arti 2.9.0. This release continues our ongoing development towards using Arti as…"
+    },
+    {
+      "id": "genbeta-privacidad-1istjch",
+      "title": "Italia impone una multa a Meta de 805 millones de euros por acceder sin consentimiento específico a las fotografías de 20 millones de usuarios",
+      "url": "https://www.genbeta.com/redes-sociales-y-comunidades/italia-impone-multa-a-meta-805-millones-euros-acceder-consentimiento-especifico-a-fotografias-20-millones-usuarios",
+      "sourceId": "genbeta-privacidad",
+      "sourceName": "Genbeta Privacidad",
+      "lang": "es",
+      "publishedAt": "2026-11-25T13:00:25.000Z",
+      "summary": "La Autoridad italiana de Protección de Datos, conocida como el Garante, ha multado a Meta con 805 millones de euros. Según el comunicado del propio Garante , la aplicación de Facebook para Android accedía a…"
+    },
+    {
+      "id": "tor-160n9gp",
+      "title": "New Release: Tails 7.18",
+      "url": "https://blog.torproject.org/new-release-tails-7_18/",
+      "sourceId": "tor",
+      "sourceName": "Tor Project",
+      "lang": "en",
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "summary": "Changes and updates Update Tor Browser to 16.0.3 . Update the Tor client to 0.4.9.17. Fixed problems Fix the chat feature of OnionShare . ( #21833 ) Get Tails 7.18 To upgrade your Tails USB stick and keep your…"
+    },
+    {
+      "id": "mullvad-womzpm",
+      "title": "Quad9 will withdraw their DNS service from France",
+      "url": "https://www.mullvad.net/en/blog/2026/11/17/quad9-will-withdraw-their-service-from-france/",
+      "sourceId": "mullvad",
+      "sourceName": "Mullvad Blog",
+      "lang": "en",
+      "publishedAt": "2026-11-17T13:20:28.800Z",
+      "summary": "Users of Mullvad Browser in France may have to change their browser settings if they have selected to use Quad9 as their DNS over HTTPS provider (Privacy and security -> DNS over HTTPS). Background Quad9…"
+    },
+    {
+      "id": "genbeta-privacidad-yqjlwy",
+      "title": "Noruega multa a Xandr de Microsoft con 9.6 millones de dólares por compartir datos de Grindr",
+      "url": "https://www.genbeta.com/seguridad/noruega-multa-a-xandr-microsoft-9-6-millones-dolares-compartir-datos-grindr",
+      "sourceId": "genbeta-privacidad",
+      "sourceName": "Genbeta Privacidad",
+      "lang": "es",
+      "publishedAt": "2026-11-14T08:01:23.000Z",
+      "summary": "Noruega ha impuesto una multa de 92 millones de coronas (unos 9 millones de euros) a Xandr, la empresa de publicidad digital que ahora pertenece a Microsoft . Antes de que la compañía cerrara la compra, esta…"
+    },
+    {
+      "id": "mullvad-14lk1q4",
+      "title": "Mullvad Browser 16.0",
+      "url": "https://www.mullvad.net/en/blog/2026/11/6/mullvad-browser-160/",
+      "sourceId": "mullvad",
+      "sourceName": "Mullvad Blog",
+      "lang": "en",
+      "publishedAt": "2026-11-06T09:51:23.319Z",
+      "summary": "Mullvad Browser 16.0 is our first release based on Firefox ESR 153, which incorporates a year's worth of changes. What's new? Transition to the latest Firefox ESR As with every year, when Firefox ESR…"
+    },
+    {
+      "id": "una-al-dia-1qrnyca",
+      "title": "Node.js corrige fallos graves de TLS y Brotli en sus ramas 26, 24 y 22",
+      "url": "https://unaaldia.hispasec.com/node-js-corrige-fallos-graves-de-tls-y-brotli-en-sus-ramas-26-24-y-22/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=node-js-corrige-fallos-graves-de-tls-y-brotli-en-sus-ramas-26-24-y-22",
+      "sourceId": "una-al-dia",
+      "sourceName": "Una al Día (Hispasec)",
+      "lang": "es",
+      "publishedAt": "2026-10-23T08:01:02.000Z",
+      "summary": "Node.js publicó el 21 de octubre de 2026 versiones de seguridad para 26.x, 24.x y 22.x. El lote corrige vulnerabilidades de severidad alta que afectan a la validación TLS y al decodificador Brotli, además de…"
+    },
+    {
+      "id": "una-al-dia-swoaxe",
+      "title": "Node.js corrige un fallo en Brotli que abre la puerta a ejecución remota de código",
+      "url": "https://unaaldia.hispasec.com/node-js-corrige-un-fallo-en-brotli-que-abre-la-puerta-a-ejecucion-remota-de-codigo/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=node-js-corrige-un-fallo-en-brotli-que-abre-la-puerta-a-ejecucion-remota-de-codigo",
+      "sourceId": "una-al-dia",
+      "sourceName": "Una al Día (Hispasec)",
+      "lang": "es",
+      "publishedAt": "2026-10-22T13:37:07.000Z",
+      "summary": "Un fallo de alta severidad en el decodificador Brotli de Node.js puede provocar una escritura fuera de límites y acabar en ejecución remota de código al procesar datos manipulados. Node.js ya ha publicado…"
+    },
+    {
+      "id": "una-al-dia-189pva4",
+      "title": "PHP publica parches de urgencia por dos fallos críticos PHP2Shell con intentos de explotación",
+      "url": "https://unaaldia.hispasec.com/php-publica-parches-de-urgencia-por-dos-fallos-criticos-php2shell-con-intentos-de-explotacion/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=php-publica-parches-de-urgencia-por-dos-fallos-criticos-php2shell-con-intentos-de-explotacion",
+      "sourceId": "una-al-dia",
+      "sourceName": "Una al Día (Hispasec)",
+      "lang": "es",
+      "publishedAt": "2026-10-21T19:41:51.000Z",
+      "summary": "PHP ha lanzado parches de urgencia para dos vulnerabilidades críticas agrupadas como PHP2Shell que permiten ejecución remota de código sin autenticación. Ya se han detectado intentos de explotación activa, así…"
+    },
+    {
+      "id": "una-al-dia-entwku",
+      "title": "Un ciberataque apaga vitrinas frigoríficas en supermercados franceses",
+      "url": "https://unaaldia.hispasec.com/un-ciberataque-apaga-vitrinas-frigorificas-en-supermercados-franceses/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=un-ciberataque-apaga-vitrinas-frigorificas-en-supermercados-franceses",
+      "sourceId": "una-al-dia",
+      "sourceName": "Una al Día (Hispasec)",
+      "lang": "es",
+      "publishedAt": "2026-10-14T10:36:08.000Z",
+      "summary": "Un ciberataque permitió manipular a distancia sistemas de refrigeración en supermercados de Francia, elevó temperaturas al activar ciclos de desescarche y obligó a retirar producto. El caso vuelve a señalar un…"
+    },
+    {
+      "id": "una-al-dia-rafwba",
+      "title": "Atacantes aprovechan un fallo crítico en Atlassian Data Center tras publicarse una prueba de concepto",
+      "url": "https://unaaldia.hispasec.com/atacantes-aprovechan-un-fallo-critico-en-atlassian-data-center-tras-publicarse-una-prueba-de-concepto/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=atacantes-aprovechan-un-fallo-critico-en-atlassian-data-center-tras-publicarse-una-prueba-de-concepto",
+      "sourceId": "una-al-dia",
+      "sourceName": "Una al Día (Hispasec)",
+      "lang": "es",
+      "publishedAt": "2026-10-07T15:02:58.000Z",
+      "summary": "La vulnerabilidad CVE-2026-21589 en productos Atlassian Data Center ya registra intentos de explotación pocas horas después de difundirse una prueba de concepto. El defecto permite leer ficheros concretos sin…"
+    },
+    {
+      "id": "mullvad-1ff23qk",
+      "title": "Another way to leak traffic on Android has been discovered",
+      "url": "https://www.mullvad.net/en/blog/2026/9/10/another-way-to-leak-traffic-on-android-has-been-discovered/",
+      "sourceId": "mullvad",
+      "sourceName": "Mullvad Blog",
+      "lang": "en",
+      "publishedAt": "2026-09-10T06:51:47.297Z",
+      "summary": "A newly discovered leak in Android allows any app to send traffic outside the VPN tunnel. Yet another leak was recently discovered in the Android network stack that allows a malicious app to send traffic…"
+    },
+    {
+      "id": "mullvad-1m4xgct",
+      "title": "Shutting down our public encrypted DNS servers and sponsoring Quad9 instead",
+      "url": "https://www.mullvad.net/en/blog/2026/9/3/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead/",
+      "sourceId": "mullvad",
+      "sourceName": "Mullvad Blog",
+      "lang": "en",
+      "publishedAt": "2026-09-03T11:51:11.055Z",
+      "summary": "Mullvad has operated public encrypted DNS (DoH) servers since 2022. They are unnecessary when using Mullvad VPN — traffic is already encrypted and Mullvad VPN's internal DNS handles all queries. Outside the…"
+    },
+    {
+      "id": "genbeta-privacidad-l3qrph",
+      "title": "Denuncian que TikTok rastrea ilegalmente tus hábitos fuera de la propia app, desde tus compras hasta tus citas",
+      "url": "https://www.genbeta.com/redes-sociales-y-comunidades/denuncian-que-tiktok-rastrea-ilegalmente-tus-habitos-fuera-propia-app-tus-compras-tus-citas",
+      "sourceId": "genbeta-privacidad",
+      "sourceName": "Genbeta Privacidad",
+      "lang": "es",
+      "publishedAt": "2025-12-21T11:00:59.000Z",
+      "summary": "TikTok suele ser noticia por su faceta más lúdica, como debería corresponder a la plataforma de vídeos cortos más popular del mundo. Pero una investigación que acaba de salir a la luz está llevando en estos…"
+    },
+    {
+      "id": "genbeta-privacidad-1r9a6m7",
+      "title": "Un hacker encontró riesgos en una baliza V16 muy vendida, la Help Flash IoT. Vodafone y la empresa fabricante han aclarado qué pasa",
+      "url": "https://www.genbeta.com/actualidad/creadores-baliza-v16-dgt-que-vodafone-vende-responden-al-escandalo-privacidad-que-experto-ha-destapado",
+      "sourceId": "genbeta-privacidad",
+      "sourceName": "Genbeta Privacidad",
+      "lang": "es",
+      "publishedAt": "2025-12-11T12:32:00.000Z",
+      "summary": "Con el propósito de \"lograr una mejor en cuanto la seguridad vial y la reducción de accidentes\", ha nacido el dispositivo V16 que a partir del 1 de enero va a reemplazar a los tradicionales triángulos de…"
+    },
+    {
+      "id": "genbeta-privacidad-18btvz4",
+      "title": "EE.UU vive algo insólito: la pérdida de interés entre los turistas del mundo. Ahora quiere pedirles sus stories en redes sociales",
+      "url": "https://www.genbeta.com/redes-sociales-y-comunidades/quieres-ser-turista-estados-unidos-prepara-tus-historias-instagram-ultimos-cinco-anos-este-nuevo-plan",
+      "sourceId": "genbeta-privacidad",
+      "sourceName": "Genbeta Privacidad",
+      "lang": "es",
+      "publishedAt": "2025-12-11T09:05:00.000Z",
+      "summary": "Los ciudadanos de 42 países del mundo, incluidos los de España, no necesitamos visado para entrar en Estados Unidos. Si queremos viajar al país, necesitamos rellenar nuestros datos para obtener la llamada…"
+    },
+    {
+      "id": "privacy-guides-f87hdy",
+      "title": "Email Security: Where We Are and What the Future Holds",
+      "url": "https://www.privacyguides.org/articles/2025/11/15/email-security/",
+      "sourceId": "privacy-guides",
+      "sourceName": "Privacy Guides",
+      "lang": "en",
+      "publishedAt": "2025-11-15T22:45:00.000Z",
+      "summary": "Illustration: fria / Privacy Guides Email is ubiquitous. If you want to function in modern society, you pretty much have to have an email address. What was originally just a simple protocol to send messages…"
+    },
+    {
+      "id": "privacy-guides-bbxez9",
+      "title": "Real name policies",
+      "url": "https://www.privacyguides.org/articles/2025/10/15/real-name-policies/",
+      "sourceId": "privacy-guides",
+      "sourceName": "Privacy Guides",
+      "lang": "en",
+      "publishedAt": "2025-10-15T03:50:00.000Z",
+      "summary": "Real-Name Policies: The War Against Pseudonymity Illustration: Em / Privacy Guides | Photo: Marija Zaric / Unsplash Real-name policies have existed for well over a decade already, and the problems they cause…"
+    },
+    {
+      "id": "privacy-guides-7sq629",
+      "title": "Differential privacy",
+      "url": "https://www.privacyguides.org/articles/2025/09/30/differential-privacy/",
+      "sourceId": "privacy-guides",
+      "sourceName": "Privacy Guides",
+      "lang": "en",
+      "publishedAt": "2025-09-30T16:30:00.000Z",
+      "summary": "What is Differential Privacy? Image: Privacy Guides / Jordan Warne Is it possible to collect data from a large group of people but protect each individual's privacy? In this entry of my series on…"
+    },
+    {
+      "id": "privacy-guides-t25n72",
+      "title": "The fight for privacy after death",
+      "url": "https://www.privacyguides.org/articles/2025/09/16/the-fight-for-privacy-after-death/",
+      "sourceId": "privacy-guides",
+      "sourceName": "Privacy Guides",
+      "lang": "en",
+      "publishedAt": "2025-09-16T18:00:00.000Z",
+      "summary": "Ghosts in the Machine: The Fight for Privacy After Death Photo: Panyawat Auitpol / Unsplash In the early hours of 6 June 2020, Nicole Smallman and her sister Bibaa Henry had just finished celebrating Bibaa's…"
+    },
+    {
+      "id": "privacy-guides-hrsghw",
+      "title": "Multi party computation",
+      "url": "https://www.privacyguides.org/articles/2025/09/15/multi-party-computation/",
+      "sourceId": "privacy-guides",
+      "sourceName": "Privacy Guides",
+      "lang": "en",
+      "publishedAt": "2025-09-15T17:30:00.000Z",
+      "summary": "What is Multi-Party Computation? Illustration: Jordan Warne / Privacy Guides We know how to secure data in storage using E2EE , but is it possible to ensure data privacy even while processing it server-side?…"
+    },
+    {
+      "id": "derechos-digitales-1bqzpcu",
+      "title": "Logos Derechos Digitales",
+      "url": "https://www.derechosdigitales.org/logos-derechos-digitales/",
+      "sourceId": "derechos-digitales",
+      "sourceName": "Derechos Digitales",
+      "lang": "es",
+      "publishedAt": "2025-07-17T16:46:51.000Z",
+      "summary": "Aquí puedes descargar nuestro logo oficial para aplicarlo en los distintos diseños que necesites. Logotipo en colores oficiales para fondos claros: Logotipo en colores oficiales para fondos oscuros: Logotipo…"
+    }
+  ]
+}

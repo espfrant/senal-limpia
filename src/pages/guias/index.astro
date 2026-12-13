@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+
+const guides = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order);
+const levels = ['Básico', 'Intermedio'];
+---
+
+<BaseLayout
+  title="Guías prácticas — Señal Limpia"
+  description="Tutoriales breves paso a paso en español para endurecer tu privacidad y recuperar foco digital."
+  currentPath="/guias/"
+>
+  <div class="space-y-8">
+    <header class="space-y-3">
+      <p class="text-xs font-mono uppercase tracking-wider text-purple">Usos prácticos</p>
+      <h1 class="text-3xl font-extrabold tracking-tight text-fg">
+        Guías de privacidad y minimalismo digital
+      </h1>
+      <p class="text-muted max-w-2xl">
+        Procedimientos concretos que puedes aplicar en 5 a 15 minutos, pensados para mejorar tu higiene digital sin complicar tu vida diaria.
+      </p>
+    </header>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por nivel">
+        <button
+          type="button"
+          data-level="all"
+          aria-pressed="true"
+          class="guide-level-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors"
+        >
+          Todos los niveles
+        </button>
+        {
+          levels.map((level) => (
+            <button
+              type="button"
+              data-level={level}
+              aria-pressed="false"
+              class="guide-level-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-surface border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+            >
+              {level}
+            </button>
+          ))
+        }
+      </div>
+      <span id="guides-count" class="text-xs font-mono text-cyan">{guides.length} guías</span>
+    </div>
+
+    <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {
+        guides.map((guide) => (
+          <GuideCard
+            slug={guide.id}
+            title={guide.data.title}
+            summary={guide.data.summary}
+            category={guide.data.category}
+            level={guide.data.level}
+            readMinutes={guide.data.readMinutes}
+          />
+        ))
+      }
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('.guide-level-btn');
+      const cards = document.querySelectorAll('#guides-grid [data-guide-card]');
+      const countEl = document.getElementById('guides-count');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const level = btn.getAttribute('data-level') || 'all';
+          let visible = 0;
+
+          buttons.forEach((other) => {
+            const active = other === btn;
+            other.setAttribute('aria-pressed', String(active));
+            other.className = active
+              ? 'guide-level-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors'
+              : 'guide-level-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-surface border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors';
+          });
+
+          cards.forEach((card) => {
+            const match = level === 'all' || card.getAttribute('data-level') === level;
+            card.classList.toggle('hidden', !match);
+            if (match) visible += 1;
+          });
+
+          if (countEl) {
+            countEl.textContent = `${visible} guía${visible === 1 ? '' : 's'}`;
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

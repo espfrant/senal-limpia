@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsRow from '../components/NewsRow.astro';
+import newsSnapshot from '../data/weekly-news.json';
+import type { WeeklyNewsSnapshot } from '../lib/rss-parser';
+import { formatShortDateEs } from '../lib/weekly';
+
+const snapshot = newsSnapshot as WeeklyNewsSnapshot;
+const sources = Array.from(
+  new Map(snapshot.items.map((item) => [item.sourceId, item.sourceName])).entries(),
+).map(([id, name]) => ({ id, name }));
+
+const updatedLabel = formatShortDateEs(snapshot.updatedAt);
+---
+
+<BaseLayout
+  title="Radar de noticias — Señal Limpia"
+  description="Noticias recientes de privacidad digital, seguridad y derechos digitales recogidas cada semana vía RSS."
+  currentPath="/noticias/"
+>
+  <div class="space-y-8">
+    <header class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
+        <span class="px-2.5 py-0.5 rounded-md bg-cyan/15 text-cyan border border-cyan/30">
+          {snapshot.editionId}
+        </span>
+        <span>Actualizado: {updatedLabel}</span>
+        <span>·</span>
+        <span>{snapshot.sourcesActive}/{snapshot.sourcesTotal} fuentes activas</span>
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-fg">
+        Radar de noticias
+      </h1>
+      <p class="text-muted max-w-2xl">
+        Agregador cronológico sin algoritmos ni seguimiento. Cada enlace abre directamente la fuente original con política <code class="font-mono text-xs text-purple">no-referrer</code>.
+      </p>
+    </header>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/75 bg-surface/70 p-4">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por idioma">
+        <button
+          type="button"
+          data-filter-lang="all"
+          aria-pressed="true"
+          class="news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors"
+        >
+          Todas
+        </button>
+        <button
+          type="button"
+          data-filter-lang="es"
+          aria-pressed="false"
+          class="news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+        >
+          Español (ES)
+        </button>
+        <button
+          type="button"
+          data-filter-lang="en"
+          aria-pressed="false"
+          class="news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors"
+        >
+          Inglés (EN)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label for="news-source-select" class="text-xs font-mono text-muted">Fuente:</label>
+        <select
+          id="news-source-select"
+          class="rounded-lg border border-border bg-bg-elevated px-3 py-1.5 text-xs font-mono text-fg focus:outline-none focus:border-accent"
+        >
+          <option value="all">Todas las fuentes</option>
+          {sources.map((src) => <option value={src.id}>{src.name}</option>)}
+        </select>
+        <span id="news-count" class="text-xs font-mono text-cyan">
+          {snapshot.items.length} resultados
+        </span>
+      </div>
+    </div>
+
+    <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {snapshot.items.map((item) => <NewsRow item={item} />)}
+    </div>
+
+    <p id="news-empty" class="hidden rounded-2xl border border-border/70 bg-surface/60 p-8 text-center text-sm text-muted">
+      No hay noticias que coincidan con esa combinación de idioma y fuente.
+    </p>
+  </div>
+
+  <script is:inline>
+    (() => {
+      let currentLang = 'all';
+      let currentSource = 'all';
+
+      const langButtons = document.querySelectorAll('.news-lang-btn');
+      const sourceSelect = document.getElementById('news-source-select');
+      const items = document.querySelectorAll('#news-list [data-news-item]');
+      const countEl = document.getElementById('news-count');
+      const emptyEl = document.getElementById('news-empty');
+
+      const applyFilters = () => {
+        let visible = 0;
+        items.forEach((el) => {
+          const matchLang = currentLang === 'all' || el.getAttribute('data-lang') === currentLang;
+          const matchSource =
+            currentSource === 'all' || el.getAttribute('data-source') === currentSource;
+          const show = matchLang && matchSource;
+          el.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+        if (countEl) {
+          countEl.textContent = `${visible} resultado${visible === 1 ? '' : 's'}`;
+        }
+        emptyEl?.classList.toggle('hidden', visible > 0);
+      };
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentLang = btn.getAttribute('data-filter-lang') || 'all';
+          langButtons.forEach((other) => {
+            const active = other === btn;
+            other.setAttribute('aria-pressed', String(active));
+            other.className = active
+              ? 'news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-accent text-on-accent cursor-pointer transition-colors'
+              : 'news-lang-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-bg-elevated border border-border/75 text-muted hover:text-fg cursor-pointer transition-colors';
+          });
+          applyFilters();
+        });
+      });
+
+      sourceSelect?.addEventListener('change', () => {
+        currentSource = sourceSelect.value;
+        applyFilters();
+      });
+    })();
+  </script>
+</BaseLayout>

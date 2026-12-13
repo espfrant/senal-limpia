@@ -1,0 +1,179 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-rgb: 26 27 38;
+  --bg-elevated-rgb: 31 35 53;
+  --surface-rgb: 36 40 59;
+  --border-rgb: 65 72 104;
+  --fg-rgb: 192 202 245;
+  --muted-rgb: 154 165 206;
+  --accent-rgb: 122 162 247;
+  --on-accent-rgb: 22 22 30;
+  --purple-rgb: 187 154 247;
+  --green-rgb: 158 206 106;
+  --amber-rgb: 224 175 104;
+  --cyan-rgb: 125 207 255;
+  --rose-rgb: 247 118 142;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-rgb: 230 231 237;
+  --bg-elevated-rgb: 242 243 247;
+  --surface-rgb: 255 255 255;
+  --border-rgb: 196 200 218;
+  --fg-rgb: 46 52 64;
+  --muted-rgb: 86 95 137;
+  --accent-rgb: 46 125 233;
+  --on-accent-rgb: 255 255 255;
+  --purple-rgb: 120 71 189;
+  --green-rgb: 68 119 42;
+  --amber-rgb: 140 108 62;
+  --cyan-rgb: 0 113 151;
+  --rose-rgb: 198 67 67;
+}
+
+@theme inline {
+  --color-bg: rgb(var(--bg-rgb));
+  --color-bg-elevated: rgb(var(--bg-elevated-rgb));
+  --color-surface: rgb(var(--surface-rgb));
+  --color-border: rgb(var(--border-rgb));
+  --color-fg: rgb(var(--fg-rgb));
+  --color-muted: rgb(var(--muted-rgb));
+  --color-accent: rgb(var(--accent-rgb));
+  --color-on-accent: rgb(var(--on-accent-rgb));
+  --color-purple: rgb(var(--purple-rgb));
+  --color-green: rgb(var(--green-rgb));
+  --color-amber: rgb(var(--amber-rgb));
+  --color-cyan: rgb(var(--cyan-rgb));
+  --color-rose: rgb(var(--rose-rgb));
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent-rgb) / 0.25);
+    color: var(--color-fg);
+  }
+}
+
+.guide-prose {
+  color: var(--color-fg);
+  font-size: 1.03rem;
+  line-height: 1.75;
+}
+
+.guide-prose > * + * {
+  margin-top: 1.15rem;
+}
+
+.guide-prose h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-fg);
+  border-bottom: 1px solid rgb(var(--border-rgb) / 0.5);
+  padding-bottom: 0.45rem;
+}
+
+.guide-prose h3 {
+  margin-top: 1.65rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-cyan);
+}
+
+.guide-prose p {
+  color: var(--color-fg);
+}
+
+.guide-prose ul,
+.guide-prose ol {
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.guide-prose ul {
+  list-style-type: disc;
+}
+
+.guide-prose ol {
+  list-style-type: decimal;
+}
+
+.guide-prose li::marker {
+  color: var(--color-accent);
+}
+
+.guide-prose strong {
+  font-weight: 600;
+  color: var(--color-fg);
+}
+
+.guide-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-prose a:hover {
+  color: var(--color-cyan);
+}
+
+.guide-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: rgb(var(--surface-rgb));
+  border: 1px solid rgb(var(--border-rgb) / 0.7);
+  border-radius: 0.375rem;
+  padding: 0.12rem 0.38rem;
+  color: var(--color-purple);
+}
+
+.guide-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background-color: rgb(var(--bg-elevated-rgb));
+  border: 1px solid rgb(var(--border-rgb) / 0.8);
+  border-radius: 0.75rem;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+}
+
+.guide-prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--color-fg);
+}
+
+.guide-prose blockquote {
+  border-left: 3px solid var(--color-purple);
+  background-color: rgb(var(--purple-rgb) / 0.08);
+  border-radius: 0 0.65rem 0.65rem 0;
+  padding: 0.85rem 1.1rem;
+  color: var(--color-muted);
+}
