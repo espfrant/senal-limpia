@@ -1,10 +1,80 @@
 {
-  "editionId": "2026-W50",
-  "updatedAt": "2026-12-13T17:22:39.656Z",
-  "nextRotationAt": "2026-12-14T07:00:00.000Z",
+  "editionId": "2026-W51",
+  "updatedAt": "2026-12-15T03:17:42.085Z",
+  "nextRotationAt": "2026-12-21T07:00:00.000Z",
   "sourcesActive": 8,
   "sourcesTotal": 8,
   "items": [
+    {
+      "id": "eff-n2mp23",
+      "title": "Why Did the Cop Search the Flock ALPR Data? \"Because.\"",
+      "url": "https://www.eff.org/deeplinks/2026/12/why-did-cop-search-flock-alpr-data-because",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-14T22:01:02.000Z",
+      "summary": "\"BECAUSE.\" That's the one-word reason a San Joaquin County deputy sheriff cited to justify 28 searches of automated license plate reader (ALPR) data through the Flock network in 2025. The deputy ran six other…"
+    },
+    {
+      "id": "proton-1io63mh",
+      "title": "6 holiday scams and cyberattacks to watch for at work",
+      "url": "https://proton.me/business/blog/holiday-scams-for-businesses",
+      "sourceId": "proton",
+      "sourceName": "Proton Blog",
+      "lang": "en",
+      "publishedAt": "2026-12-14T19:51:56.000Z",
+      "summary": "Spot six holiday security risks and give your team one practical tip for handling each before the Christmas break."
+    },
+    {
+      "id": "genbeta-privacidad-dvvnxy",
+      "title": "Confirmado: la Justicia determina que utilizar la IA en el trabajo sin permiso de la empresa puede ser motivo de despido disciplinario y se apoya en el…",
+      "url": "https://www.genbeta.com/laboral/confirmado-justicia-determina-que-utilizar-ia-trabajo-permiso-empresa-puede-ser-motivo-despido-disciplinario-se-apoya-estatuto-trabajadores-1",
+      "sourceId": "genbeta-privacidad",
+      "sourceName": "Genbeta Privacidad",
+      "lang": "es",
+      "publishedAt": "2026-12-14T19:01:23.000Z",
+      "summary": "En junio de 2023, una empresa dedicada al desarrollo de software comunicó a sus trabajadores que no podían utilizar herramientas de inteligencia artificial. La compañía mantuvo esta prohibición durante dos…"
+    },
+    {
+      "id": "eff-1hlpe0u",
+      "title": "EFF Launches Tool to Help People Take Control of AI",
+      "url": "https://www.eff.org/press/releases/eff-launches-tool-help-people-take-control-ai",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-14T17:00:31.000Z",
+      "summary": "New Browser Extension Provides the Power of Choice Over AI Search Summaries SAN FRANCISCO – The Electronic Frontier Foundation (EFF) today introduced “ Just the Links ,” a free, simple browser extension that…"
+    },
+    {
+      "id": "eff-hzh4jt",
+      "title": "Just the Links: Giving You Control Over AI Overviews",
+      "url": "https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-14T17:00:00.000Z",
+      "summary": "You deserve to use search on your own terms. Today, EFF is launching Just the Links - a free browser extension that puts you in control of your search results by blocking AI Overviews on Google and Bing.…"
+    },
+    {
+      "id": "proton-np3l3u",
+      "title": "I am not my Spotify Wrapped! I am a human being!",
+      "url": "https://proton.me/blog/not-my-spotify-wrapped",
+      "sourceId": "proton",
+      "sourceName": "Proton Blog",
+      "lang": "en",
+      "publishedAt": "2026-12-14T15:37:17.000Z",
+      "summary": "The apps we use every day want to tell us how we used them at the end of the year. But they're not doing it out of the goodness of their hearts: Find out the ulterior motive behind the end-of-year round-up."
+    },
+    {
+      "id": "eff-1s03i60",
+      "title": "Who's Watching AI? We Are. Tell Your AI: We Say Hi.",
+      "url": "https://www.eff.org/deeplinks/2026/12/tell-your-ai-we-say-hi",
+      "sourceId": "eff",
+      "sourceName": "EFF Deeplinks",
+      "lang": "en",
+      "publishedAt": "2026-12-11T20:27:49.000Z",
+      "summary": "Hi. Human here. AI should serve people. We should have a say in how AI is developed, choose when to use it, and know it’s there. But it's creeping into places that people don't want it, and it’s making…"
+    },
     {
       "id": "eff-1aov7os",
       "title": "Certbot 5.11.0, Out Now, Strengthens the Web’s Encryption",
@@ -14,46 +84,6 @@
       "lang": "en",
       "publishedAt": "2026-12-11T20:12:41.000Z",
       "summary": "Last week we wrote about the changes to the security of popular encryption algorithms and how we were prioritizing getting Certbot users onto stronger certificates . On Tuesday, we followed through with the…"
-    },
-    {
-      "id": "eff-6ybb95",
-      "title": "The U.S. Combined Federal Campaign Is Back",
-      "url": "https://www.eff.org/deeplinks/2026/12/cfc-back-year",
-      "sourceId": "eff",
-      "sourceName": "EFF Deeplinks",
-      "lang": "en",
-      "publishedAt": "2026-12-11T17:23:06.000Z",
-      "summary": "In a surprise twist, the U.S. Office of Personnel Management (OPM) has brought the Combined Federal Campaign (CFC) back for 2026 . If you are a government employee or retiree, now is the time to make your…"
-    },
-    {
-      "id": "eff-ajno6o",
-      "title": "Unofficial “Recomps” of Grand Theft Auto 6 Spotlight the Need For Stronger User Rights",
-      "url": "https://www.eff.org/deeplinks/2026/12/unofficial-recomps-grand-theft-auto-6-spotlight-need-stronger-user-rights",
-      "sourceId": "eff",
-      "sourceName": "EFF Deeplinks",
-      "lang": "en",
-      "publishedAt": "2026-12-10T23:15:22.000Z",
-      "summary": "The recent blockbuster release of Grand Theft Auto VI kicked off a frenzy of unofficial efforts to make the game playable on desktop computers. Predictably, this has launched a cat-and-mouse game between GTA’s…"
-    },
-    {
-      "id": "eff-1yxq8m8",
-      "title": "EFF Fights for the Right to Post Repair Guides Online",
-      "url": "https://www.eff.org/deeplinks/2026/12/eff-fights-right-post-repair-guides-online",
-      "sourceId": "eff",
-      "sourceName": "EFF Deeplinks",
-      "lang": "en",
-      "publishedAt": "2026-12-10T21:48:27.000Z",
-      "summary": "When crucial medical devices break, people should be able to fix them. iFixit , an EFF ally, provides the public with the information necessary to do so. iFixit’s Repair Guide Database contains repair guides…"
-    },
-    {
-      "id": "eff-1dpzljc",
-      "title": "Congress Can Learn Lessons From a Video Privacy Law Passed in the 1980s",
-      "url": "https://www.eff.org/deeplinks/2026/12/congress-can-learn-lessons-video-privacy-law-passed-1980s",
-      "sourceId": "eff",
-      "sourceName": "EFF Deeplinks",
-      "lang": "en",
-      "publishedAt": "2026-12-10T21:45:25.000Z",
-      "summary": "The 1988 Video Privacy Protection Act (VPPA) was passed long before the modern internet, but it should serve as a model for a future comprehensive consumer privacy law to protect all personal data. The VPPA…"
     },
     {
       "id": "proton-b0a068",
@@ -84,26 +114,6 @@
       "lang": "en",
       "publishedAt": "2026-12-10T10:53:49.000Z",
       "summary": "Build with AI while keeping your code and ideas private. Lumo Code works on your projects, and the Lumo API brings private AI into your own apps and tools."
-    },
-    {
-      "id": "proton-1v90c6m",
-      "title": "Five gifts that threaten your privacy",
-      "url": "https://proton.me/blog/worst-christmas-gifts-for-privacy",
-      "sourceId": "proton",
-      "sourceName": "Proton Blog",
-      "lang": "en",
-      "publishedAt": "2026-12-08T20:21:25.000Z",
-      "summary": "Some popular Christmas gifts collect far more personal data than you might expect. Find out what they know and how to protect your privacy."
-    },
-    {
-      "id": "proton-1fi7aln",
-      "title": "What Cerber, WannaCry, and Qilin teach businesses about ransomware",
-      "url": "https://proton.me/business/blog/major-ransomware-attacks-lessons",
-      "sourceId": "proton",
-      "sourceName": "Proton Blog",
-      "lang": "en",
-      "publishedAt": "2026-12-08T18:12:28.000Z",
-      "summary": "Cerber ransomware, WannaCry in the UK, and Qilin’s attack on NHS blood testing: what businesses can learn from each case."
     },
     {
       "id": "tor-gn6fr2",
@@ -294,16 +304,6 @@
       "lang": "es",
       "publishedAt": "2025-12-11T12:32:00.000Z",
       "summary": "Con el propósito de \"lograr una mejor en cuanto la seguridad vial y la reducción de accidentes\", ha nacido el dispositivo V16 que a partir del 1 de enero va a reemplazar a los tradicionales triángulos de…"
-    },
-    {
-      "id": "genbeta-privacidad-18btvz4",
-      "title": "EE.UU vive algo insólito: la pérdida de interés entre los turistas del mundo. Ahora quiere pedirles sus stories en redes sociales",
-      "url": "https://www.genbeta.com/redes-sociales-y-comunidades/quieres-ser-turista-estados-unidos-prepara-tus-historias-instagram-ultimos-cinco-anos-este-nuevo-plan",
-      "sourceId": "genbeta-privacidad",
-      "sourceName": "Genbeta Privacidad",
-      "lang": "es",
-      "publishedAt": "2025-12-11T09:05:00.000Z",
-      "summary": "Los ciudadanos de 42 países del mundo, incluidos los de España, no necesitamos visado para entrar en Estados Unidos. Si queremos viajar al país, necesitamos rellenar nuestros datos para obtener la llamada…"
     },
     {
       "id": "privacy-guides-f87hdy",
